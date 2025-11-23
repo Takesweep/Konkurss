@@ -14,18 +14,39 @@ function TraitSlider(props: TraitSliderProps) {
 	const [dragDirection, setDragDirection] = createSignal<'forward' | 'backward' | null>(null);
 	const [lastValue, setLastValue] = createSignal(props.value);
 
-	const handleMouseDown = (e: MouseEvent) => {
+	const getEventPosition = (e: MouseEvent | TouchEvent) => {
+		if ('touches' in e) {
+			return e.touches[0].clientX;
+		}
+		return e.clientX;
+	};
+
+	const handleStart = (e: MouseEvent | TouchEvent) => {
 		setIsDragging(true);
 		const currentValue = props.value;
 		setLastValue(currentValue);
+		if ('touches' in e) {
+			document.body.classList.add('slider-dragging');
+		} else {
+			e.preventDefault();
+		}
 		updateSliderValue(e);
 	};
 
-	const updateSliderValue = (e: MouseEvent) => {
+	const handleMouseDown = (e: MouseEvent) => {
+		handleStart(e);
+	};
+
+	const handleTouchStart = (e: TouchEvent) => {
+		handleStart(e);
+	};
+
+	const updateSliderValue = (e: MouseEvent | TouchEvent) => {
 		if (!sliderRef) return;
 
 		const rect = sliderRef.getBoundingClientRect();
-		const x = e.clientX - rect.left;
+		const clientX = getEventPosition(e);
+		const x = clientX - rect.left;
 		const rawPercentage = x / rect.width;
 		const clampedPercentage = Math.max(0, Math.min(1, rawPercentage));
 
@@ -46,26 +67,50 @@ function TraitSlider(props: TraitSliderProps) {
 		}
 	};
 
-	const handleMouseMove = (e: MouseEvent) => {
+	const handleMove = (e: MouseEvent | TouchEvent) => {
 		if (isDragging()) {
+			if ('touches' in e) {
+				e.preventDefault();
+			}
 			updateSliderValue(e);
 		}
 	};
 
-	const handleMouseUp = () => {
+	const handleEnd = () => {
 		setIsDragging(false);
 		setDragDirection(null);
+		document.body.classList.remove('slider-dragging');
+	};
+
+	const handleMouseMove = (e: MouseEvent) => {
+		handleMove(e);
+	};
+
+	const handleTouchMove = (e: TouchEvent) => {
+		handleMove(e);
+	};
+
+	const handleMouseUp = () => {
+		handleEnd();
+	};
+
+	const handleTouchEnd = () => {
+		handleEnd();
 	};
 
 	createEffect(() => {
 		if (isDragging()) {
 			document.addEventListener("mousemove", handleMouseMove);
 			document.addEventListener("mouseup", handleMouseUp);
+			document.addEventListener("touchmove", handleTouchMove, { passive: false });
+			document.addEventListener("touchend", handleTouchEnd);
 		}
 
 		onCleanup(() => {
 			document.removeEventListener("mousemove", handleMouseMove);
 			document.removeEventListener("mouseup", handleMouseUp);
+			document.removeEventListener("touchmove", handleTouchMove);
+			document.removeEventListener("touchend", handleTouchEnd);
 		});
 	});
 
@@ -101,7 +146,13 @@ function TraitSlider(props: TraitSliderProps) {
 				class={`custom-slider ${getSliderClass()}`}
 				ref={sliderRef}
 				onMouseDown={handleMouseDown}
-				style={{ "user-select": "none" }}
+				onTouchStart={handleTouchStart}
+				style={{
+					"user-select": "none",
+					"-webkit-user-select": "none",
+					"-webkit-tap-highlight-color": "transparent",
+					"touch-action": "none"
+				}}
 			>
 				<div class="slider-track">
 					<div
@@ -115,7 +166,10 @@ function TraitSlider(props: TraitSliderProps) {
 						left: `${getPercentage()}%`,
 						...(isDragging() && { transition: "none !important" }),
 					}}
-				/>
+				>
+					<div class="thumb-cap"></div>
+					<div class="thumb-indicator"></div>
+				</div>
 			</div>
 		</div>
 	);

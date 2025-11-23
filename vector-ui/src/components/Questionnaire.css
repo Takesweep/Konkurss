@@ -275,6 +275,9 @@
 	height: 0.75em;
 	cursor: pointer;
 	user-select: none;
+	-webkit-user-select: none;
+	-webkit-tap-highlight-color: transparent;
+	touch-action: pan-y;
 }
 
 .slider-track {
@@ -315,10 +318,22 @@
 	box-shadow: 0 0.25em 0.75em rgba(0, 0, 0, 0.5);
 	z-index: 2;
 	transition: transform 0.1s;
+	will-change: transform;
 }
 
 .slider-thumb::after {
 	content: '';
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 44px;
+	height: 44px;
+	min-width: 44px;
+	min-height: 44px;
+}
+
+.slider-thumb .thumb-indicator {
 	position: absolute;
 	bottom: 0.25em;
 	left: 50%;
@@ -329,8 +344,7 @@
 	border-radius: 0.125em;
 }
 
-.slider-thumb::before {
-	content: '';
+.slider-thumb .thumb-cap {
 	position: absolute;
 	top: -0.375em;
 	left: 50%;
@@ -342,14 +356,29 @@
 	box-shadow: 0 0.125em 0.25em rgba(0, 0, 0, 0.3);
 }
 
-.custom-slider:active .slider-thumb {
+.custom-slider:active .slider-thumb,
+.custom-slider.dragging .slider-thumb {
 	cursor: grabbing;
 	transform: translate(-50%, -50%) scale(0.95);
+}
+
+@media (hover: none) and (pointer: coarse) {
+	.custom-slider:hover .slider-thumb {
+		transform: translate(-50%, -50%) scale(1);
+	}
+
+	.custom-slider.dragging .slider-thumb {
+		transform: translate(-50%, -50%) scale(0.9);
+	}
 }
 
 .custom-slider.dragging .slider-progress {
 	filter: brightness(1.2);
 	transition: none;
+}
+
+body.slider-dragging {
+	overflow: hidden;
 }
 
 .custom-slider.slider-forward .slider-thumb {
@@ -481,6 +510,23 @@
 
 	.slider-container {
 		gap: 1rem;
+		padding: 0.75rem 0;
+	}
+
+	.custom-slider-container {
+		height: 3em;
+	}
+
+	.slider-thumb {
+		width: 2em;
+		height: 2em;
+	}
+
+	.slider-thumb::after {
+		width: 48px;
+		height: 48px;
+		min-width: 48px;
+		min-height: 48px;
 	}
 
 	.trait-value {
@@ -502,6 +548,7 @@
 }
 
 @media (max-width: 30em) {
+
 	.questionnaire-form,
 	.trait-input-group,
 	.consent-section {
@@ -529,5 +576,32 @@
 
 	.subculture-checkbox .subculture-desc {
 		font-size: 0.8rem;
+	}
+
+	.slider-container {
+		gap: 0.75rem;
+		padding: 1rem 0;
+	}
+
+	.custom-slider-container {
+		height: 3.5em;
+	}
+
+	.slider-thumb {
+		width: 2.5em;
+		height: 2.5em;
+	}
+
+	.slider-thumb::after {
+		width: 56px;
+		height: 56px;
+		min-width: 56px;
+		min-height: 56px;
+	}
+
+	.trait-value {
+		font-size: 0.9rem;
+		min-width: 2.2em;
+		padding: 0.3rem 0.6rem;
 	}
 }
