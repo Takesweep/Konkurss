@@ -1,0 +1,33 @@
+{
+	"compilerOptions": {
+		"lib": [
+			"deno.window"
+		],
+		"strict": true,
+		"module": "esnext"
+	},
+	"lint": {
+		"rules": {
+			"tags": [
+				"recommended"
+			]
+		}
+	},
+	"fmt": {
+		"files": {
+			"include": [
+				"src/",
+				"tests/"
+			]
+		}
+	},
+	"tasks": {
+		"start": "deno run --allow-net --allow-read --allow-write --allow-env src/server.ts",
+		"dev": "deno run --allow-net --allow-read --allow-write --allow-env --watch src/server.ts",
+		"test": "deno test --allow-net --allow-read --allow-write --allow-env tests/"
+	},
+	"imports": {
+		"@oak/oak": "jsr:@oak/oak@^17.2.0",
+		"@vector-shared/types": "../vector-shared/types/index.ts"
+	}
+}

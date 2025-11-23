@@ -1,0 +1,13 @@
+{
+	"compilerOptions": {
+		"jsx": "preserve",
+		"jsxImportSource": "solid-js",
+		"lib": [
+			"deno.window",
+			"dom"
+		]
+	},
+	"imports": {
+		"@vector-shared/types": "../vector-shared/types/index.ts"
+	}
+}

@@ -1,0 +1,198 @@
+.text {
+	font-family: var(--font-main);
+	line-height: 1.5;
+	margin: 0;
+	color: var(--text-primary);
+}
+
+.text-heading {
+	display: block;
+	font-weight: 700;
+	letter-spacing: -0.025em;
+}
+
+.text-subheading {
+	display: block;
+	font-weight: 600;
+	letter-spacing: -0.0125em;
+}
+
+.text-body {
+	display: block;
+	font-weight: 400;
+}
+
+.text-caption {
+	display: block;
+	font-weight: 400;
+	font-size: 0.875em;
+	opacity: 0.8;
+}
+
+.text-label {
+	display: inline-block;
+	font-weight: 500;
+}
+
+.text-xs {
+	font-size: 0.75rem;
+	line-height: 1rem;
+}
+
+.text-sm {
+	font-size: 0.875rem;
+	line-height: 1.25rem;
+}
+
+.text-md {
+	font-size: 1rem;
+	line-height: 1.5rem;
+}
+
+.text-lg {
+	font-size: 1.125rem;
+	line-height: 1.75rem;
+}
+
+.text-xl {
+	font-size: 1.25rem;
+	line-height: 1.75rem;
+}
+
+.text-2xl {
+	font-size: 1.5rem;
+	line-height: 2rem;
+}
+
+.text-3xl {
+	font-size: 2rem;
+	line-height: 2.5rem;
+}
+
+.text-primary {
+	color: var(--text-primary);
+}
+
+.text-secondary {
+	color: var(--text-secondary);
+}
+
+.text-accent {
+	color: var(--accent-color);
+}
+
+.text-success {
+	color: var(--success-color);
+}
+
+.text-warning {
+	color: var(--warning-color);
+}
+
+.text-error {
+	color: var(--error-color);
+}
+
+.text-info {
+	color: var(--info-color);
+}
+
+.text-error {
+	color: var(--error-color);
+}
+
+.text-weight-normal {
+	font-weight: 400;
+}
+
+.text-weight-medium {
+	font-weight: 500;
+}
+
+.text-weight-semibold {
+	font-weight: 600;
+}
+
+.text-weight-bold {
+	font-weight: 700;
+}
+
+.text-gradient {
+	background: linear-gradient(to right, #e0e0e0, #b0b0b0);
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+
+@media (max-width: 48em) {
+	.text-3xl {
+		font-size: 1.75rem;
+		line-height: 2.25rem;
+	}
+
+	.text-2xl {
+		font-size: 1.375rem;
+		line-height: 1.875rem;
+	}
+
+	.text-xl {
+		font-size: 1.125rem;
+		line-height: 1.625rem;
+	}
+}
+
+@media (max-width: 30em) {
+	.text-3xl {
+		font-size: 1.5rem;
+		line-height: 2rem;
+	}
+
+	.text-2xl {
+		font-size: 1.25rem;
+		line-height: 1.75rem;
+	}
+
+	.text-xl {
+		font-size: 1rem;
+		line-height: 1.5rem;
+	}
+}
+
+.text-heading:not(.text-xs):not(.text-sm):not(.text-md):not(.text-lg):not(.text-xl):not(.text-2xl):not(.text-3xl) {
+	font-size: 2rem;
+	line-height: 2.5rem;
+}
+
+.text-subheading:not(.text-xs):not(.text-sm):not(.text-md):not(.text-lg):not(.text-xl):not(.text-2xl):not(.text-3xl) {
+	font-size: 1.25rem;
+	line-height: 1.75rem;
+}
+
+.text-body:not(.text-xs):not(.text-sm):not(.text-md):not(.text-lg):not(.text-xl):not(.text-2xl):not(.text-3xl) {
+	font-size: 1rem;
+	line-height: 1.5rem;
+}
+
+.text-caption:not(.text-xs):not(.text-sm):not(.text-md):not(.text-lg):not(.text-xl):not(.text-2xl):not(.text-3xl) {
+	font-size: 0.875rem;
+	line-height: 1.25rem;
+}
+
+.text-label:not(.text-xs):not(.text-sm):not(.text-md):not(.text-lg):not(.text-xl):not(.text-2xl):not(.text-3xl) {
+	font-size: 0.875rem;
+	line-height: 1.25rem;
+}
+
+@media (max-width: 48em) {
+	.text-heading:not(.text-xs):not(.text-sm):not(.text-md):not(.text-lg):not(.text-xl):not(.text-2xl):not(.text-3xl) {
+		font-size: 1.75rem;
+		line-height: 2.25rem;
+	}
+}
+
+@media (max-width: 30em) {
+	.text-heading:not(.text-xs):not(.text-sm):not(.text-md):not(.text-lg):not(.text-xl):not(.text-2xl):not(.text-3xl) {
+		font-size: 1.5rem;
+		line-height: 2rem;
+	}
+}

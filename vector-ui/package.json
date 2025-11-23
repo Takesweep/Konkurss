@@ -1,0 +1,20 @@
+{
+  "name": "vector-ui",
+  "version": "1.0.0",
+  "description": "Frontend for vector attractiveness test",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "solid-js": "^1.9.10"
+  },
+  "devDependencies": {
+    "vite": "^7.2.4",
+    "vite-plugin-solid": "^2.11.10",
+    "solid-js": "^1.9.10"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  }
+}
