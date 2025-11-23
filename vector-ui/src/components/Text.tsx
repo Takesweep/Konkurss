@@ -3,9 +3,9 @@ import { Dynamic } from "solid-js/web";
 
 export type TextProps = {
 	type?: "heading" | "subheading" | "label" | "body" | "caption";
-	size?: "sm" | "md" | "lg" | "xl" | "2xl" | "3xl";
+	size?: "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl";
 	variant?: "primary" | "secondary" | "tertiary" | "error";
-	weight?: "normal" | "bold" | "semibold" | "light";
+	weight?: "normal" | "bold" | "semibold" | "medium" | "light";
 	gradient?: boolean;
 	as?: string;
 	class?: string;

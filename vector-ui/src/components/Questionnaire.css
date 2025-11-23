@@ -28,6 +28,7 @@
 	margin-bottom: clamp(1rem, 2vw, 1.5rem);
 	color: var(--text-primary);
 	font-weight: 600;
+	text-align: center;
 }
 
 .subcultures-grid {
@@ -94,6 +95,7 @@
 	font-weight: 600;
 	border-bottom: 2px solid var(--card-border);
 	padding-bottom: 0.5em;
+	text-align: center;
 }
 
 .category-section.physical {

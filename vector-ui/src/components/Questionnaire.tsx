@@ -58,7 +58,7 @@ function Questionnaire(props: QuestionnaireProps) {
 				const initialResponses: QuestionnaireResponse = {};
 				questions.forEach((question: Question) => {
 					if (question.type === 'slider') {
-						initialResponses[question.id] = 0.5; 
+						initialResponses[question.id] = 0.5;
 					}
 				});
 				batch(() => {
@@ -279,7 +279,7 @@ function Questionnaire(props: QuestionnaireProps) {
 				</Text>
 
 				<div class="subcultures-section section-background">
-					<Text type="subheading">
+					<Text type="body" size="lg" as="h3">
 						Which subcultures do you feel like? (Select one or more)
 					</Text>
 					<div class="subcultures-grid">
@@ -319,33 +319,33 @@ function Questionnaire(props: QuestionnaireProps) {
 				<Show when={questions().length > 0}>
 					<div class="questions-section">
 						<For each={Object.entries(groupedQuestions())}>
-						{([category, categoryQuestions]) => (
-							<div class={`category-section ${category}`}>
-								<Text type="subheading" variant="primary">
-									{category.charAt(0).toUpperCase() +
-										category.slice(1)} Traits
-								</Text>
-								<For each={categoryQuestions}>
-									{(question) => (
-										<div
-											class={`question-wrapper section-background interactive-card ${validationErrors().includes(
-												question.id,
-											)
-												? "has-error"
-												: ""
-												}`}
-										>
-											{renderQuestion(question)}
-										</div>
-									)}
-								</For>
-							</div>
-						)}
-					</For>
-				</div>
-			</Show>
+							{([category, categoryQuestions]) => (
+								<div class={`category-section ${category}`}>
+									<Text type="body" size="lg" variant="primary" as="h3">
+										{category.charAt(0).toUpperCase() +
+											category.slice(1)} Traits
+									</Text>
+									<For each={categoryQuestions}>
+										{(question) => (
+											<div
+												class={`question-wrapper section-background interactive-card ${validationErrors().includes(
+													question.id,
+												)
+													? "has-error"
+													: ""
+													}`}
+											>
+												{renderQuestion(question)}
+											</div>
+										)}
+									</For>
+								</div>
+							)}
+						</For>
+					</div>
+				</Show>
 
-			<div class="consent-section section-background">
+				<div class="consent-section section-background">
 					<Text variant="primary" as="label" class="consent-label">
 						<input
 							type="checkbox"
