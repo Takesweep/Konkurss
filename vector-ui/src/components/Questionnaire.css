@@ -10,12 +10,11 @@
 	box-shadow: 0 1.25em 3.75em rgba(0, 0, 0, 0.3);
 }
 
-.questionnaire-form h2 {
-	font-size: clamp(1.8rem, 4vw, 2.5rem);
+.questionnaire-form .text-heading {
 	margin-bottom: clamp(1.5rem, 3vw, 2rem);
-	font-weight: 700;
 	letter-spacing: -0.0625em;
 	text-align: center;
+	line-height: 1.2;
 }
 
 .subcultures-section {
@@ -23,11 +22,10 @@
 	padding: clamp(1.5rem, 3vw, 2rem);
 }
 
-.subcultures-section h3 {
+.subcultures-section .text-subheading {
 	font-size: clamp(1rem, 2.5vw, 1.2rem);
 	margin-bottom: clamp(1rem, 2vw, 1.5rem);
 	color: var(--text-primary);
-	font-weight: 600;
 	text-align: center;
 }
 
@@ -89,10 +87,9 @@
 	padding-left: 0.625em;
 }
 
-.category-section h3 {
+.category-section .text-subheading {
 	font-size: clamp(1rem, 2.5vw, 1.2rem);
 	margin-bottom: clamp(1rem, 2vw, 1.5rem);
-	font-weight: 600;
 	border-bottom: 2px solid var(--card-border);
 	padding-bottom: 0.5em;
 	text-align: center;
@@ -102,7 +99,7 @@
 	border-left: 0.25em solid var(--success-color);
 }
 
-.category-section.physical h3 {
+.category-section.physical .text-subheading {
 	color: var(--success-color);
 }
 
@@ -110,7 +107,7 @@
 	border-left: 0.25em solid var(--info-color);
 }
 
-.category-section.style h3 {
+.category-section.style .text-subheading {
 	color: var(--info-color);
 }
 
@@ -118,7 +115,7 @@
 	border-left: 0.25em solid var(--warning-color);
 }
 
-.category-section.behavioral h3 {
+.category-section.behavioral .text-subheading {
 	color: var(--warning-color);
 }
 
@@ -137,7 +134,7 @@
 	margin-bottom: 0.9375em;
 }
 
-.yes-no-question h3 {
+.yes-no-question .text-subheading {
 	margin-bottom: 0.9375em;
 	font-size: clamp(1rem, 2vw, 1.1rem);
 	display: flex;
@@ -145,14 +142,12 @@
 	gap: 0.625em;
 }
 
-.text.sensitive-indicator {
+.sensitive-indicator {
 	display: inline-block;
 	padding: 0.125em 0.5em;
 	background: var(--warning-color);
-	color: var(--bg-primary);
+	color: var(--bg-primary) !important;
 	border-radius: 0.75em;
-	font-size: 0.8rem;
-	font-weight: 500;
 }
 
 .yes-no-options {
@@ -172,7 +167,7 @@
 	margin-bottom: 0.9375em;
 }
 
-.multiple-choice-question h3 {
+.multiple-choice-question .text-subheading {
 	margin-bottom: 0.9375em;
 	font-size: clamp(1rem, 2vw, 1.1rem);
 	display: flex;
@@ -237,11 +232,17 @@
 	padding: 0.4rem;
 	border-radius: 0.5em;
 	transition: background-color 0.2s;
-	font-size: 0.9rem;
 }
 
 .hide-trait-label input[type="checkbox"] {
-	margin-right: 0.3125em;
+	margin-right: 0.5rem;
+}
+
+.hide-trait-text {
+	display: flex;
+	align-items: center;
+	gap: 0.3125em;
+	font-size: 0.9rem;
 }
 
 .hide-icon {
@@ -433,7 +434,10 @@ body.slider-dragging {
 	align-items: flex-start;
 	gap: 1rem;
 	cursor: pointer;
-	font-size: 1rem;
+}
+
+.consent-label input[type="checkbox"] {
+	margin-top: 0.125em;
 }
 
 .privacy-note {

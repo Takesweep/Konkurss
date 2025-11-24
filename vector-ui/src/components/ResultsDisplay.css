@@ -14,7 +14,6 @@
 .results-header .text-heading {
 	font-size: clamp(1.8rem, 4vw, 2.5rem);
 	margin-bottom: 0.625em;
-	font-weight: 700;
 }
 
 .results-subtitle {
@@ -237,7 +236,6 @@
 
 .analysis-section .text-subheading {
 	margin: 0 0 0.75em 0;
-	font-size: 1rem;
 }
 
 .trait-match {

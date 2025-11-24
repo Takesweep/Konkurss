@@ -38,7 +38,7 @@ function MultipleChoiceQuestion(props: MultipleChoiceQuestionProps) {
 				{props.isRequired && <span class="required-indicator">*</span>}
 			</Text>
 			{props.question.sensitive && (
-				<Text class="sensitive-indicator">
+				<Text class="sensitive-indicator" size="xs" weight="medium">
 					<LockIcon width="14" height="14" /> Sensitive
 				</Text>
 			)}

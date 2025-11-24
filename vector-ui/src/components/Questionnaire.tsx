@@ -206,15 +206,13 @@ function Questionnaire(props: QuestionnaireProps) {
 				return (
 					<div class="trait-input-group section-background interactive-card">
 						<div class="trait-header">
-							<Text variant="primary" as="label">
-								{question.text}
-							</Text>
+							<label>
+								<Text variant="primary">
+									{question.text}
+								</Text>
+							</label>
 							{question.sensitive && (
-								<Text
-									variant="secondary"
-									as="label"
-									class="hide-trait-label"
-								>
+								<label class="hide-trait-label">
 									<input
 										type="checkbox"
 										checked={isHidden}
@@ -222,12 +220,15 @@ function Questionnaire(props: QuestionnaireProps) {
 											toggleHiddenTrait(question.id)}
 										title="Hide this trait from public contribution"
 									/>
-									<LockIcon
-										width="14"
-										height="14"
-										class="hide-icon"
-									/>
-								</Text>
+									<Text variant="secondary" class="hide-trait-text">
+										<LockIcon
+											width="14"
+											height="14"
+											class="hide-icon"
+										/>
+										Hide this trait
+									</Text>
+								</label>
 							)}
 						</div>
 						<div class="slider-container">
@@ -346,7 +347,7 @@ function Questionnaire(props: QuestionnaireProps) {
 				</Show>
 
 				<div class="consent-section section-background">
-					<Text variant="primary" as="label" class="consent-label">
+					<label class="consent-label">
 						<input
 							type="checkbox"
 							class="custom-checkbox"
@@ -363,11 +364,11 @@ function Questionnaire(props: QuestionnaireProps) {
 								}
 							}}
 						/>
-						<span>
+						<Text variant="primary">
 							I agree to contribute my responses to the public
 							dataset to improve accuracy
-						</span>
-					</Text>
+						</Text>
+					</label>
 
 					{showWarning() && (
 						<div class="warning-message">

@@ -21,7 +21,7 @@ function LandingPage(props: LandingPageProps) {
 				<Text type="heading" size="3xl" gradient>
 					Who Are You Really?
 				</Text>
-				<Text type="subheading" variant="secondary" class="sub_headline">
+				<Text type="body" size="lg" variant="secondary" class="sub_headline">
 					Discover which subcultures find you attractive
 				</Text>
 			</header>
