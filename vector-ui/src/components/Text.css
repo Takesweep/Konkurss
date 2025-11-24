@@ -6,41 +6,15 @@
 }
 
 .text-heading {
-	display: block;
-	font-weight: 700;
 	letter-spacing: -0.025em;
-	font-size: 2rem;
-	line-height: 2.5rem;
 }
 
 .text-subheading {
-	display: block;
-	font-weight: 600;
 	letter-spacing: -0.0125em;
-	font-size: 1.25rem;
-	line-height: 1.75rem;
-}
-
-.text-body {
-	display: block;
-	font-weight: 400;
-	font-size: 1rem;
-	line-height: 1.5rem;
 }
 
 .text-caption {
-	display: block;
-	font-weight: 400;
-	font-size: 0.875rem;
-	line-height: 1.25rem;
 	opacity: 0.8;
-}
-
-.text-label {
-	display: inline-block;
-	font-weight: 500;
-	font-size: 0.875rem;
-	line-height: 1.25rem;
 }
 
 .text-xs {
@@ -65,7 +39,7 @@
 
 .text-xl {
 	font-size: 1.25rem;
-	line-height: 1.75rem;
+	line-height: 1.875rem;
 }
 
 .text-2xl {
@@ -74,8 +48,8 @@
 }
 
 .text-3xl {
-	font-size: 2rem;
-	line-height: 2.5rem;
+	font-size: 1.875rem;
+	line-height: 2.25rem;
 }
 
 .text-primary {
@@ -87,28 +61,12 @@
 }
 
 .text-tertiary {
-	color: var(--text-secondary);
+	color: var(--text-tertiary, var(--text-secondary));
 	opacity: 0.7;
-}
-
-.text-accent {
-	color: var(--accent-color);
-}
-
-.text-success {
-	color: var(--success-color);
-}
-
-.text-warning {
-	color: var(--warning-color);
 }
 
 .text-error {
 	color: var(--error-color);
-}
-
-.text-info {
-	color: var(--info-color);
 }
 
 .text-weight-normal {
@@ -132,21 +90,31 @@
 }
 
 .text-gradient {
-	background: linear-gradient(to right, var(--text-primary), var(--text-secondary));
+	background: linear-gradient(to right, var(--gradient-start, var(--text-primary)), var(--gradient-end, var(--text-secondary)));
 	-webkit-background-clip: text;
 	background-clip: text;
 	-webkit-text-fill-color: transparent;
 }
 
 @media (max-width: 48em) {
-	.text-3xl {
-		font-size: 1.75rem;
-		line-height: 2.25rem;
+	.text-xs {
+		font-size: 0.6875rem;
+		line-height: 0.9375rem;
 	}
 
-	.text-2xl {
-		font-size: 1.375rem;
-		line-height: 1.875rem;
+	.text-sm {
+		font-size: 0.8rem;
+		line-height: 1.125rem;
+	}
+
+	.text-md {
+		font-size: 0.9375rem;
+		line-height: 1.375rem;
+	}
+
+	.text-lg {
+		font-size: 1rem;
+		line-height: 1.5rem;
 	}
 
 	.text-xl {
@@ -154,21 +122,36 @@
 		line-height: 1.625rem;
 	}
 
-	.text-heading {
-		font-size: 1.75rem;
-		line-height: 2.25rem;
+	.text-2xl {
+		font-size: 1.375rem;
+		line-height: 1.875rem;
+	}
+
+	.text-3xl {
+		font-size: 1.625rem;
+		line-height: 2.125rem;
 	}
 }
 
 @media (max-width: 30em) {
-	.text-3xl {
-		font-size: 1.5rem;
-		line-height: 2rem;
+	.text-xs {
+		font-size: 0.625rem;
+		line-height: 0.875rem;
 	}
 
-	.text-2xl {
-		font-size: 1.25rem;
-		line-height: 1.75rem;
+	.text-sm {
+		font-size: 0.75rem;
+		line-height: 1rem;
+	}
+
+	.text-md {
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+	}
+
+	.text-lg {
+		font-size: 0.9375rem;
+		line-height: 1.375rem;
 	}
 
 	.text-xl {
@@ -176,7 +159,12 @@
 		line-height: 1.5rem;
 	}
 
-	.text-heading {
+	.text-2xl {
+		font-size: 1.25rem;
+		line-height: 1.75rem;
+	}
+
+	.text-3xl {
 		font-size: 1.5rem;
 		line-height: 2rem;
 	}

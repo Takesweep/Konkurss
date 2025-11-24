@@ -44,16 +44,56 @@ const Text = (props: TextProps & ParentProps) => {
 			classes.push(`text-${local.type}`);
 		}
 
-		if (local.size) {
-			classes.push(`text-${local.size}`);
+		const mode = {
+			size: local.size,
+			weight: local.weight,
+		};
+		if (!mode.size && local.type) {
+			switch (local.type) {
+				case "heading":
+					mode.size = "3xl";
+					break;
+				case "subheading":
+					mode.size = "xl";
+					break;
+				case "body":
+					mode.size = "md";
+					break;
+				case "label":
+				case "caption":
+					mode.size = "sm";
+					break;
+			}
+		}
+
+		if (mode.size) {
+			classes.push(`text-${mode.size}`);
 		}
 
 		if (local.variant) {
 			classes.push(`text-${local.variant}`);
 		}
 
-		if (local.weight) {
-			classes.push(`text-weight-${local.weight}`);
+		if (!mode.weight && local.type) {
+			switch (local.type) {
+				case "heading":
+					mode.weight = "bold";
+					break;
+				case "subheading":
+					mode.weight = "semibold";
+					break;
+				case "label":
+					mode.weight = "medium";
+					break;
+				case "body":
+				case "caption":
+					mode.weight = "normal";
+					break;
+			}
+		}
+
+		if (mode.weight) {
+			classes.push(`text-weight-${mode.weight}`);
 		}
 
 		if (local.gradient) {
