@@ -2,6 +2,7 @@ import { createMemo, For } from "solid-js";
 import { Subculture } from "@vector-shared/types";
 import { SparkIcon } from "./icons/index.ts";
 import Text from "./Text.tsx";
+import Button from "./Button.tsx";
 import "./LandingPage.css";
 
 interface LandingPageProps {
@@ -18,10 +19,10 @@ function LandingPage(props: LandingPageProps) {
 	return (
 		<div class="landing-page">
 			<header class="landing-header">
-				<Text type="heading" size="3xl" gradient>
+				<Text type="heading" size="3xl" gradient class="landing-heading">
 					Who Are You Really?
 				</Text>
-				<Text type="body" size="lg" variant="secondary" class="sub_headline">
+				<Text type="body" size="lg" variant="secondary" class="sub-headline">
 					Discover which subcultures find you attractive
 				</Text>
 			</header>
@@ -46,10 +47,9 @@ function LandingPage(props: LandingPageProps) {
 			</section>
 
 			<div class="action-area sticky-cta">
-				<button type="button" class="start-button button-primary" onClick={props.onStart}>
-					<span>Discover Yourself</span>
-					<SparkIcon width="20" height="20" />
-				</button>
+				<Button variant="primary" size="lg" onClick={props.onStart} rightIcon={<SparkIcon width="20" height="20" />}>
+					Discover Yourself
+				</Button>
 			</div>
 
 			<footer class="landing-footer">

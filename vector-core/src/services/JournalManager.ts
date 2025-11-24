@@ -1,5 +1,4 @@
-import { JournalEntry, JournalStats } from '../types/journal.ts';
-import { UserTraits } from '../types/user.ts';
+import { FeedbackData, JournalEntry, JournalStats, UserTraits } from "@vector-shared/types";
 
 export class JournalManager {
 	private journalPath = './data/journal.jsonl';
@@ -223,6 +222,40 @@ export class JournalManager {
 			return false;
 		} catch (error) {
 			console.error('Error updating hidden traits:', error);
+			return false;
+		}
+	}
+
+	async addFeedbackToEntry(entryId: string, feedback: FeedbackData) {
+		try {
+			const data = await Deno.readTextFile(this.journalPath);
+			const lines = data.trim().split('\n');
+			let found = false;
+
+			const updatedLines = lines.map(line => {
+				try {
+					const entry = JSON.parse(line) as JournalEntry;
+					if (entry.id === entryId && !entry.deleted) {
+						found = true;
+						return JSON.stringify({
+							...entry,
+							feedback
+						});
+					}
+					return line;
+				} catch (_e) {
+					return line;
+				}
+			});
+
+			if (found) {
+				await Deno.writeTextFile(this.journalPath, updatedLines.join('\n') + '\n');
+				return true;
+			}
+
+			return false;
+		} catch (error) {
+			console.error('Error adding feedback to entry:', error);
 			return false;
 		}
 	}

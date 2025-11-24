@@ -1,0 +1,144 @@
+.modal-overlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: rgba(0, 0, 0, 0.8);
+	backdrop-filter: blur(0.5rem);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 9999;
+	animation: fadeIn 0.3s ease;
+	isolation: isolate;
+}
+
+.modal-content {
+	background: var(--card-bg);
+	border: 1px solid var(--card-border);
+	border-radius: 1em;
+	box-shadow: 0 2em 4em rgba(0, 0, 0, 0.4);
+	max-width: 90vw;
+	width: 100%;
+	max-height: 90vh;
+	overflow-y: auto;
+	position: relative;
+	backdrop-filter: blur(1.25rem);
+	animation: fadeUp 0.3s ease;
+}
+
+.modal-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 1.5rem;
+	border-bottom: 1px solid var(--card-border);
+	background: rgba(0, 0, 0, 0.2);
+	border-radius: 1em 1em 0 0;
+}
+
+.modal-body {
+	padding: 1.5rem;
+	overflow: hidden;
+}
+
+.modal-content.sm {
+	max-width: 32em;
+}
+
+.modal-content.md {
+	max-width: 42em;
+}
+
+.modal-content.lg {
+	max-width: 56em;
+}
+
+.modal-content.xl {
+	max-width: 72em;
+}
+
+.modal-content.loading {
+	pointer-events: none;
+	opacity: 0.7;
+}
+
+.modal-content.loading::after {
+	content: '';
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 2rem;
+	height: 2rem;
+	margin: -1rem 0 0 -1rem;
+	border: 2px solid var(--card-border);
+	border-top: 2px solid var(--accent-color);
+	border-radius: 50%;
+	animation: spin 1s linear infinite;
+}
+
+@media (max-width: 48em) {
+	.modal-content {
+		width: 95vw;
+		max-height: 95vh;
+		margin: 1rem;
+		border-radius: 0.75em;
+	}
+
+	.modal-header,
+	.modal-body {
+		padding: 1rem;
+	}
+}
+
+@media (max-width: 30em) {
+	.modal-content {
+		width: 98vw;
+		margin: 0.5rem;
+		border-radius: 0.5em;
+		max-height: 98vh;
+	}
+
+	.modal-header,
+	.modal-body {
+		padding: 0.75rem;
+	}
+}
+
+@media (max-width: 20em) {
+	.modal-content {
+		width: 100vw;
+		height: 100vh;
+		margin: 0;
+		border-radius: 0;
+		max-height: 100vh;
+	}
+
+	.modal-overlay {
+		padding: 0;
+	}
+}
+
+.modal-content:focus-within {
+	box-shadow: 0 0 0 2px var(--accent-color);
+}
+
+@media (prefers-contrast: high) {
+	.modal-content {
+		border-width: 2px;
+		border-color: var(--text-primary);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.modal-overlay,
+	.modal-content {
+		animation: none;
+		transition: none;
+	}
+
+	.modal-content.loading::after {
+		animation: none;
+	}
+}

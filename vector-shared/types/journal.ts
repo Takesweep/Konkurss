@@ -1,4 +1,5 @@
 import { UserTraits } from './user.ts';
+import { FeedbackData } from './feedback.ts';
 
 export interface JournalEntry {
 	id: string;
@@ -7,11 +8,14 @@ export interface JournalEntry {
 	contributionLevel: 'full' | 'private';
 	hiddenTraits: string[];
 	selectedSubcultures: string[];
+	feedback?: FeedbackData;
 	metadata: {
 		ipHash?: string;
 		userAgent?: string;
 		entryHash: string;
 		version: string;
+		scores?: Record<string, unknown>;
+		responses?: Record<string, unknown>;
 	};
 	deleted?: boolean;
 	deletedAt?: string;

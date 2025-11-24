@@ -1,4 +1,4 @@
-import { UserTraits } from '../types/user.ts';
+import { UserTraits } from "@vector-shared/types";
 import { INITIAL_SUBCULTURES, TRAIT_MAPPINGS } from '../config/subcultures.ts';
 import { JournalManager } from './JournalManager.ts';
 

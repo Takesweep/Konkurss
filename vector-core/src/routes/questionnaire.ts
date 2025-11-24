@@ -104,7 +104,7 @@ router.post("/submit", async (ctx) => {
 				traitAnalysis[score.subcultureId] = scoreCalculator.generateTraitAnalysis(userTraits, subculture);
 			}
 		}
-		let journalEntryId = null;
+		let entryId = null;
 		if (contributionLevel === 'full') {
 			if (hiddenTraits && hiddenTraits.length > 0) {
 				ctx.response.status = 400;
@@ -117,7 +117,7 @@ router.post("/submit", async (ctx) => {
 			}
 
 			try {
-				journalEntryId = await journalManager.createEntry(
+				entryId = await journalManager.createEntry(
 					userTraits,
 					contributionLevel,
 					hiddenTraits || [],
@@ -133,17 +133,21 @@ router.post("/submit", async (ctx) => {
 			}
 		}
 
+		const responseData = {
+			results: {
+				scores,
+				topMatches,
+				traitAnalysis
+			},
+			entryId,
+			userTraits,
+			contributionLevel
+		};
+
 		ctx.response.body = {
 			success: true,
 			message: 'Enhanced questionnaire submitted successfully',
-			data: {
-				scores,
-				topMatches,
-				userTraits,
-				traitAnalysis,
-				journalEntryId,
-				contributionLevel
-			}
+			data: responseData
 		};
 
 	} catch (error) {

@@ -10,23 +10,43 @@
 	box-shadow: 0 1.25em 3.75em rgba(0, 0, 0, 0.3);
 }
 
-.questionnaire-form .text-heading {
+.form-heading {
 	margin-bottom: clamp(1.5rem, 3vw, 2rem);
 	letter-spacing: -0.0625em;
 	text-align: center;
 	line-height: 1.2;
 }
 
-.subcultures-section {
-	margin-bottom: clamp(2rem, 4vw, 3rem);
-	padding: clamp(1.5rem, 3vw, 2rem);
-}
-
-.subcultures-section .text-subheading {
+.section-title {
 	font-size: clamp(1rem, 2.5vw, 1.2rem);
 	margin-bottom: clamp(1rem, 2vw, 1.5rem);
 	color: var(--text-primary);
 	text-align: center;
+}
+
+.category-title {
+	font-size: clamp(1rem, 2.5vw, 1.2rem);
+	margin-bottom: clamp(1rem, 2vw, 1.5rem);
+	border-bottom: 2px solid var(--card-border);
+	padding-bottom: 0.5em;
+	text-align: center;
+}
+
+.category-title.category-physical {
+	color: var(--success-color);
+}
+
+.category-title.category-style {
+	color: var(--info-color);
+}
+
+.category-title.category-behavioral {
+	color: var(--warning-color);
+}
+
+.subcultures-section {
+	margin-bottom: clamp(2rem, 4vw, 3rem);
+	padding: clamp(1.5rem, 3vw, 2rem);
 }
 
 .subcultures-grid {
@@ -43,20 +63,6 @@
 	border-radius: 0.75em;
 	cursor: pointer;
 	min-height: 6rem;
-}
-
-.checkbox-layout {
-	display: flex;
-	align-items: flex-start;
-	gap: 1rem;
-	width: 100%;
-}
-
-.content-area {
-	flex: 1;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
 }
 
 .subculture-checkbox .subculture-name {
@@ -78,6 +84,20 @@
 	color: var(--text-secondary);
 }
 
+.checkbox-layout {
+	display: flex;
+	align-items: flex-start;
+	gap: 1rem;
+	width: 100%;
+}
+
+.content-area {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
+
 .questions-section {
 	margin-bottom: clamp(2rem, 4vw, 3rem);
 }
@@ -87,20 +107,8 @@
 	padding-left: 0.625em;
 }
 
-.category-section .text-subheading {
-	font-size: clamp(1rem, 2.5vw, 1.2rem);
-	margin-bottom: clamp(1rem, 2vw, 1.5rem);
-	border-bottom: 2px solid var(--card-border);
-	padding-bottom: 0.5em;
-	text-align: center;
-}
-
 .category-section.physical {
 	border-left: 0.25em solid var(--success-color);
-}
-
-.category-section.physical .text-subheading {
-	color: var(--success-color);
 }
 
 .category-section.style {
@@ -134,14 +142,6 @@
 	margin-bottom: 0.9375em;
 }
 
-.yes-no-question .text-subheading {
-	margin-bottom: 0.9375em;
-	font-size: clamp(1rem, 2vw, 1.1rem);
-	display: flex;
-	align-items: center;
-	gap: 0.625em;
-}
-
 .sensitive-indicator {
 	display: inline-block;
 	padding: 0.125em 0.5em;
@@ -156,23 +156,12 @@
 	margin-bottom: 0.625em;
 }
 
-.option-button {
+.yes-no-options .btn {
 	flex: 1;
-	padding: 0.75em 1.25em;
-	font-size: 1rem;
-	font-weight: 500;
 }
 
 .multiple-choice-question {
 	margin-bottom: 0.9375em;
-}
-
-.multiple-choice-question .text-subheading {
-	margin-bottom: 0.9375em;
-	font-size: clamp(1rem, 2vw, 1.1rem);
-	display: flex;
-	align-items: center;
-	gap: 0.625em;
 }
 
 .multiple-choice-options {
@@ -321,7 +310,6 @@
 	box-shadow: 0 0.25em 0.75em rgba(0, 0, 0, 0.5);
 	z-index: 2;
 	transition: transform 0.1s;
-	will-change: transform;
 }
 
 .slider-thumb::after {
@@ -464,33 +452,6 @@ body.slider-dragging {
 	margin-bottom: 0;
 }
 
-.unhide-all-button {
-	margin-top: 0.625em;
-	padding: 0.5em 1em;
-	background: var(--error-color);
-	color: white;
-	border: none;
-	border-radius: 0.375em;
-	font-size: 0.9rem;
-	font-weight: 500;
-	cursor: pointer;
-	transition: background-color 0.2s ease;
-}
-
-.unhide-all-button:hover {
-	background: #c82333;
-}
-
-.submit-button {
-	width: 100%;
-	padding: clamp(1rem, 2vw, 1.25rem);
-	border-radius: 1em;
-	font-size: clamp(1rem, 2vw, 1.2rem);
-	font-weight: 700;
-	position: relative;
-	overflow: hidden;
-}
-
 @media (max-width: 48em) {
 	.questionnaire-form {
 		padding: 1.5rem;
@@ -512,6 +473,10 @@ body.slider-dragging {
 
 	.yes-no-options {
 		flex-direction: column;
+	}
+
+	.yes-no-options .btn {
+		width: 100%;
 	}
 
 	.slider-container {
@@ -554,7 +519,6 @@ body.slider-dragging {
 }
 
 @media (max-width: 30em) {
-
 	.questionnaire-form,
 	.trait-input-group,
 	.consent-section {

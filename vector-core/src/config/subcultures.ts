@@ -1,4 +1,4 @@
-import { Subculture } from '../types/subculture.ts';
+import { Subculture } from "@vector-shared/types";
 
 export const INITIAL_SUBCULTURES: Subculture[] = [
 	{

@@ -1,4 +1,4 @@
-import { ParentProps, splitProps } from "solid-js";
+import { JSX, ParentProps, splitProps } from "solid-js";
 import { Dynamic } from "solid-js/web";
 
 export type TextProps = {
@@ -11,7 +11,7 @@ export type TextProps = {
 	class?: string;
 };
 
-const Text = (props: TextProps & ParentProps) => {
+const Text = (props: TextProps & ParentProps & { style?: JSX.CSSProperties; }) => {
 	const [local, rest] = splitProps(props, [
 		"type",
 		"size",

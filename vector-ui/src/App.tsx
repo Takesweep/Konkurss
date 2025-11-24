@@ -3,11 +3,15 @@ import {
 	Subculture,
 	AnalysisResults,
 	QuestionnaireSubmissionRequest,
+	FeedbackData,
+	QuestionnaireSubmissionResponse
 } from "@vector-shared/types";
 import Questionnaire from "./components/Questionnaire.tsx";
 import ResultsDisplay from "./components/ResultsDisplay.tsx";
 import LandingPage from "./components/LandingPage.tsx";
+import AdminDashboard from "./components/AdminDashboard.tsx";
 import Text from "./components/Text.tsx";
+import Button from "./components/Button.tsx";
 import "./shared.css";
 import "./App.css";
 declare global {
@@ -21,8 +25,8 @@ declare global {
 }
 
 function App() {
-	const [currentScreen, setCurrentScreen] = createSignal<'landing' | 'questionnaire' | 'results'>("landing");
-	const [results, setResults] = createSignal<AnalysisResults | null>(null);
+	const [currentScreen, setCurrentScreen] = createSignal<'landing' | 'questionnaire' | 'results' | 'admin'>("landing");
+	const [results, setResults] = createSignal<QuestionnaireSubmissionResponse["data"] | null>(null);
 	const [loading, setLoading] = createSignal<boolean>(false);
 	const [error, setError] = createSignal<string | null>(null);
 	// const [traits, setTraits] = createSignal<Record<string, any>>({});
@@ -74,7 +78,7 @@ function App() {
 			const result = await response.json();
 
 			if (result.success) {
-				setResults(result.data);
+				setResults(result.data as QuestionnaireSubmissionResponse["data"]);
 				setCurrentScreen("results");
 			} else {
 				setError(result.error || "Failed to submit questionnaire");
@@ -101,9 +105,38 @@ function App() {
 		setCurrentScreen("questionnaire");
 	};
 
+	const handleFeedbackSubmit = async (feedback: FeedbackData) => {
+		try {
+			const response = await fetch(`${API_BASE_URL}/feedback/submit`, {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json",
+				},
+				body: JSON.stringify({
+					entryId: feedback.entryId,
+					feedback: feedback
+				}),
+			});
+
+			const result = await response.json();
+			if (!result.success) {
+				throw new Error(result.error || 'Failed to submit feedback');
+			}
+
+			console.log('Feedback submitted successfully');
+		} catch (error) {
+			console.error('Error submitting feedback:', error);
+			throw error;
+		}
+	};
+
+	const handleAdminAccess = () => {
+		setCurrentScreen("admin");
+	};
+
 	return (
 		<div class="app">
-			<Show when={currentScreen() !== "landing"}>
+			<Show when={currentScreen() !== "landing" && currentScreen() !== "admin"}>
 				<header class="app-header">
 					<Text type="heading" variant="primary" size="2xl">
 						Vector Attractiveness
@@ -111,6 +144,13 @@ function App() {
 					<Text type="body" variant="primary">
 						Discover which subcultures find you attractive
 					</Text>
+					<Button
+						variant="secondary"
+						size="sm"
+						onClick={handleAdminAccess}
+					>
+						Admin
+					</Button>
 				</header>
 			</Show>
 
@@ -118,7 +158,9 @@ function App() {
 				<Show when={error()}>
 					<div class="error-message">
 						<Text>{error()}</Text>
-						<button type="submit" onClick={() => setError(null)}>Dismiss</button>
+						<Button variant="secondary" size="sm" onClick={() => setError(null)}>
+							Dismiss
+						</Button>
 					</div>
 				</Show>
 
@@ -160,18 +202,26 @@ function App() {
 							}
 						>
 							<ResultsDisplay
-								results={results() || undefined}
+								results={results()?.results || undefined}
 								onStartOver={handleStartOver}
 								subcultures={subcultures()}
-								traitAnalysis={results()?.traitAnalysis || {}}
+								traitAnalysis={results()?.results?.traitAnalysis || {}}
+								onFeedbackSubmit={handleFeedbackSubmit}
+								entryId={results()?.entryId}
 							/>
 						</Show>
+					</Show>
+
+					<Show when={currentScreen() === "admin"}>
+						<AdminDashboard
+							onBack={() => setCurrentScreen("landing")}
+						/>
 					</Show>
 				</Show>
 			</main>
 
 			<footer class="app-footer">
-				<Text variant="secondary">
+				<Text type="caption" variant="secondary">
 					Experimental psychology test | Data collected for research
 					purposes
 				</Text>

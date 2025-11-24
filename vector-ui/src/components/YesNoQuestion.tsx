@@ -2,6 +2,7 @@ import { createEffect, createSignal } from "solid-js";
 import { Question, QuestionnaireResponse } from "@vector-shared/types";
 import { LockIcon } from "./icons/index.ts";
 import Text from "./Text.tsx";
+import Button from "./Button.tsx";
 
 interface YesNoQuestionProps {
 	question: Question;
@@ -40,22 +41,22 @@ function YesNoQuestion(props: YesNoQuestionProps) {
 				</Text>
 			)}
 			<div class="yes-no-options">
-				<button
+				<Button
 					class={`option-button input-base ${value() === true ? "selected" : ""
 						}`}
 					onClick={() => handleChange(true)}
-					type="button"
+					variant={value() === true ? "primary" : "secondary"}
 				>
 					Yes
-				</button>
-				<button
+				</Button>
+				<Button
 					class={`option-button input-base ${value() === false ? "selected" : ""
 						}`}
 					onClick={() => handleChange(false)}
-					type="button"
+					variant={value() === false ? "primary" : "secondary"}
 				>
 					No
-				</button>
+				</Button>
 			</div>
 			{props.canHide && props.question.sensitive && (
 				<label class="hide-trait-checkbox">

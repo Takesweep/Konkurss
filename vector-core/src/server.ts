@@ -5,6 +5,9 @@ import { load } from "https://deno.land/std@0.208.0/dotenv/mod.ts";
 import questionnaireRouter from "./routes/questionnaire.ts";
 import subculturesRouter from "./routes/subcultures.ts";
 import traitsRouter from "./routes/traits.ts";
+import feedbackRouter from "./routes/feedback.ts";
+import adminRouter from "./routes/admin.ts";
+import { batchJobManager } from "./services/BatchJobManager.ts";
 
 await load({ export: true });
 
@@ -51,7 +54,9 @@ router.get("/api", (ctx) => {
 			api: "/api",
 			questionnaire: "/api/questionnaire",
 			subcultures: "/api/subcultures",
-			traits: "/api/traits"
+			traits: "/api/traits",
+			feedback: "/api/feedback",
+			admin: "/api/admin"
 		}
 	};
 });
@@ -62,6 +67,10 @@ router.use("/api/subcultures", subculturesRouter.routes());
 router.use("/api/subcultures", subculturesRouter.allowedMethods());
 router.use("/api/traits", traitsRouter.routes());
 router.use("/api/traits", traitsRouter.allowedMethods());
+router.use("/api/feedback", feedbackRouter.routes());
+router.use("/api/feedback", feedbackRouter.allowedMethods());
+router.use("/api/admin", adminRouter.routes());
+router.use("/api/admin", adminRouter.allowedMethods());
 
 app.use(router.routes());
 app.use(router.allowedMethods());
@@ -79,5 +88,6 @@ const PORT = parseInt(Deno.env.get("PORT") || "8000");
 console.log(`🚀 ASAT API Server starting on port ${PORT}`);
 console.log(`📊 Health check: http://localhost:${PORT}/health`);
 console.log(`🔍 API endpoints: http://localhost:${PORT}/api/`);
+batchJobManager.startBatchJob(60);
 
 await app.listen({ port: PORT });

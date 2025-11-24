@@ -1,56 +1,33 @@
 :root {
 	--bg-primary: #0a0a12;
-	--text-primary: #e0e0e0;
-	--text-secondary: #a0a0a0;
-	--text-tertiary: #808080;
+	--text-primary: #f0f0f0;
+	--text-secondary: #b8b8b8;
+	--text-tertiary: #999999;
 	--accent-color: #7c4dff;
 	--accent-glow: rgba(124, 77, 255, 0.4);
-	--card-bg: rgba(20, 20, 30, 0.6);
-	--card-border: rgba(255, 255, 255, 0.08);
+	--card-bg: rgba(20, 20, 30, 0.8);
+	--card-border: rgba(255, 255, 255, 0.12);
+	--card-background: var(--card-bg);
+	--section-background: rgba(0, 0, 0, 0.3);
 	--font-main: 'Space Grotesk', sans-serif;
 	--success-color: #28a745;
 	--warning-color: #ffc107;
 	--error-color: #dc3545;
 	--info-color: #17a2b8;
+	--primary-color: var(--accent-color);
+	--primary-hover: color-mix(in srgb, var(--accent-color) 85%, white);
 }
 
 .card-base {
 	background: var(--card-bg);
 	border: 1px solid var(--card-border);
 	border-radius: 1em;
-	backdrop-filter: blur(1.25rem);
 }
 
 .card-hover:hover {
-	transform: translateY(-0.125em);
 	box-shadow: 0 0.75em 2.5em rgba(124, 77, 255, 0.15);
 	border-color: var(--accent-color);
-}
-
-.button-primary {
-	background: var(--accent-color);
-	color: white;
-	border: none;
-	border-radius: 0.5em;
-	cursor: pointer;
-	transition: all 0.3s ease;
-	box-shadow: 0 0 1.25em var(--accent-glow);
-	font-family: var(--font-main);
-}
-
-.button-primary:hover:not(:disabled) {
-	transform: translateY(-0.125em);
-	box-shadow: 0 0 1.875em var(--accent-glow);
-}
-
-.button-primary:active:not(:disabled) {
-	transform: translateY(-0.0625em);
-}
-
-.button-primary:disabled {
-	opacity: 0.5;
-	cursor: not-allowed;
-	box-shadow: none;
+	margin-top: -0.125em;
 }
 
 .input-base {
@@ -178,7 +155,7 @@
 .interactive-card:hover {
 	background: rgba(255, 255, 255, 0.05);
 	border-color: rgba(255, 255, 255, 0.15);
-	transform: translateY(-0.125em);
+	margin-top: -0.125em;
 }
 
 .section-background {
@@ -214,4 +191,25 @@
 	.padding-section {
 		padding: 1rem;
 	}
+}
+
+.required-indicator {
+	color: var(--error-color);
+	font-weight: bold;
+	margin-left: 0.25em;
+}
+
+.inline-icon {
+	display: inline-block;
+	vertical-align: middle;
+	margin: 0 0.25em;
+	flex-shrink: 0;
+}
+
+.lock-icon,
+.target-icon,
+.warning-icon {
+	display: inline-block;
+	vertical-align: middle;
+	color: var(--text-secondary);
 }

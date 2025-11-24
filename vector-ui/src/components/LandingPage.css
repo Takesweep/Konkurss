@@ -20,7 +20,7 @@
 	width: 100%;
 }
 
-.landing-header .text-heading {
+.landing-heading {
 	font-size: 64px;
 	line-height: 1.1;
 	margin-bottom: 24px;
@@ -30,7 +30,7 @@
 	letter-spacing: -0.02em;
 }
 
-.sub_headline {
+.sub-headline {
 	font-size: 24px;
 	max-width: 600px;
 	margin: 0 auto;
@@ -95,60 +95,10 @@
 	z-index: 2;
 }
 
-.preview-card .text-subheading {
-	display: -webkit-box;
-	-webkit-box-orient: vertical;
-	overflow: hidden;
-	line-height: 1.2;
-	word-break: break-word;
-	overflow-wrap: break-word;
-	margin-bottom: 8px;
-}
-
-.preview-card .text-caption {
-	display: -webkit-box;
-	-webkit-box-orient: vertical;
-	overflow: hidden;
-	line-height: 1.4;
-}
-
 .action-area {
 	display: flex;
 	justify-content: center;
 	padding-bottom: 60px;
-}
-
-.start-button {
-	min-height: 60px;
-	padding: 0 48px;
-	font-size: 18px;
-	font-weight: 600;
-	border-radius: 16px;
-	display: flex;
-	align-items: center;
-	gap: 12px;
-	position: relative;
-	overflow: hidden;
-}
-
-.start-button:hover {
-	transform: scale(1.05);
-}
-
-.start-button::after {
-	content: '';
-	position: absolute;
-	top: 0;
-	left: 0;
-	right: 0;
-	bottom: 0;
-	background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-	transform: translateX(-100%);
-	transition: transform 0.6s ease;
-}
-
-.start-button:hover::after {
-	transform: translateX(100%);
 }
 
 .spark-icon {
@@ -223,12 +173,6 @@
 		right: 20px;
 		z-index: 100;
 		padding-bottom: 0;
-	}
-
-	.start-button {
-		width: 100%;
-		justify-content: center;
-		box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 	}
 
 	.subculture-previews {

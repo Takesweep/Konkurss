@@ -3,9 +3,27 @@ import { INITIAL_SUBCULTURES, TRAIT_MAPPINGS } from '../config/subcultures.ts';
 
 export class ScoreCalculator {
 	private subcultures: Map<string, Subculture> = new Map();
+	private weightsPath = './data/weights.json';
 
 	constructor() {
-		INITIAL_SUBCULTURES.forEach(sub => this.subcultures.set(sub.id, sub));
+		this.loadWeights();
+	}
+
+	async loadWeights() {
+		try {
+			const data = await Deno.readTextFile(this.weightsPath);
+			const parsed = JSON.parse(data);
+			const dynamicSubcultures = parsed.subcultures || INITIAL_SUBCULTURES;
+			this.subcultures.clear();
+			dynamicSubcultures.forEach((sub: Subculture) => {
+				this.subcultures.set(sub.id, sub);
+			});
+
+			console.log(`Loaded ${dynamicSubcultures.length} subcultures with dynamic weights`);
+		} catch (error) {
+			console.log('No dynamic weights found, using initial weights:', error);
+			INITIAL_SUBCULTURES.forEach(sub => this.subcultures.set(sub.id, sub));
+		}
 	}
 
 	calculateCosineSimilarity(
@@ -121,7 +139,7 @@ export class ScoreCalculator {
 				if (mapping) {
 					const userValue = this.evaluateTraitMapping(userTraits, mapping);
 					alignedUserVector.push(userValue);
-					alignedSubcultureVector.push(weight);
+					alignedSubcultureVector.push(weight as number);
 				}
 			}
 
@@ -172,22 +190,22 @@ export class ScoreCalculator {
 		const conflicts = [];
 
 		for (const [traitKey, weight] of Object.entries(subculture.weights)) {
-			if (Math.abs(weight) > 0.01) {
+			if (Math.abs(weight as number) > 0.01) {
 				const mapping = (TRAIT_MAPPINGS as Record<string, string>)[traitKey];
 				if (mapping) {
 					const userValue = this.evaluateTraitMapping(userTraits, mapping);
-					const product = userValue * weight;
+					const product = userValue * (weight as number);
 
 					if (product > 0.01) {
 						matches.push({
 							trait: traitKey.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()),
-							weight,
+							weight: weight as number,
 							userValue
 						});
 					} else if (product < -0.01) {
 						conflicts.push({
 							trait: traitKey.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()),
-							weight,
+							weight: weight as number,
 							userValue
 						});
 					}
@@ -199,5 +217,9 @@ export class ScoreCalculator {
 			matches: matches.slice(0, 3),
 			conflicts: conflicts.slice(0, 3)
 		};
+	}
+
+	async reloadWeights(): Promise<void> {
+		await this.loadWeights();
 	}
 }

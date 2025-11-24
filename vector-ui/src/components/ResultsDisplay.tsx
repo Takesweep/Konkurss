@@ -1,11 +1,14 @@
-import { createMemo, createSignal, For } from "solid-js";
+import { createMemo, createSignal, For, Show } from "solid-js";
 import {
 	Subculture,
 	AnalysisResults,
-	TraitAnalysis
+	TraitAnalysis,
+	FeedbackData
 } from "@vector-shared/types";
 import { TargetIcon } from "./icons/index.ts";
 import Text from "./Text.tsx";
+import Button from "./Button.tsx";
+import { FeedbackForm } from "./FeedbackForm.tsx";
 import "./Text.css";
 import "./ResultsDisplay.css";
 
@@ -14,10 +17,13 @@ interface ResultsDisplayProps {
 	traitAnalysis?: Record<string, TraitAnalysis>;
 	subcultures?: Record<string, Subculture>;
 	onStartOver?: () => void;
+	onFeedbackSubmit?: (feedback: FeedbackData) => void;
+	entryId?: string;
 }
 
 function ResultsDisplay(props: ResultsDisplayProps) {
 	const [expandedScore, setExpandedScore] = createSignal<string | null>(null);
+	const [showFeedbackForm, setShowFeedbackForm] = createSignal(false);
 
 	const getSubcultureInfo = createMemo(() => {
 		return props.subcultures || {};
@@ -70,31 +76,31 @@ function ResultsDisplay(props: ResultsDisplayProps) {
 			{!validateResults(props.results)
 				? (
 					<div class="error-message card-base">
-						<Text type="heading" variant="error">Error Loading Results</Text>
+						<Text type="heading" variant="error" class="error-title">Error Loading Results</Text>
 						<Text>
 							There was an issue with your results. Please try taking the test
 							again.
 						</Text>
-						<button type="button" class="start-over-button button-primary" onClick={props.onStartOver}>
+						<Button variant="primary" onClick={props.onStartOver}>
 							Take Test Again
-						</button>
+						</Button>
 					</div>
 				)
 				: (
 					<>
 						<div class="results-header card-base">
-							<Text type="heading" variant="primary" size="2xl">
+							<Text type="heading" variant="primary" size="2xl" class="results-title">
 								Your Attractiveness Alignment
 							</Text>
-							<Text variant="secondary" class="results-subtitle">
+							<Text variant="secondary" size="md" class="results-subtitle">
 								Based on your responses, here are your top subculture matches
 								with confidence intervals
 							</Text>
 						</div>
 
 						<div class="matches-section card-base">
-							<Text type="subheading" variant="primary">Top Subculture Matches</Text>
-							<Text variant="secondary" class="section-description">
+							<Text type="subheading" variant="primary" class="matches-title">Top Subculture Matches</Text>
+							<Text variant="secondary" size="md" class="section-description">
 								These subcultures align best with your traits and preferences
 							</Text>
 							<div class="matches-grid">
@@ -123,7 +129,7 @@ function ResultsDisplay(props: ResultsDisplayProps) {
 												<Text variant="primary" class="match-rank">#{index() + 1}</Text>
 
 												<div class="match-header">
-													<Text type="subheading" variant="primary" as="h4">
+													<Text type="subheading" variant="primary" as="h4" class="match-title">
 														{subcultureData?.name || subcultureId}
 													</Text>
 													<div
@@ -136,12 +142,12 @@ function ResultsDisplay(props: ResultsDisplayProps) {
 
 												<div class="match-score-enhanced">
 													<div class="score-main">
-														<Text variant="primary" class="score-value">
+														<Text variant="primary" size="3xl" weight="bold" class="score-value">
 															{(typeof match.similarity === "number"
 																? match.similarity
 																: 0).toFixed(1)}%
 														</Text>
-														<Text variant="secondary" class="margin-of-error">
+														<Text variant="secondary" size="md" weight="medium" class="margin-of-error">
 															± {(typeof match.marginOfError === "number"
 																? match.marginOfError
 																: 0).toFixed(1)}%
@@ -195,16 +201,16 @@ function ResultsDisplay(props: ResultsDisplayProps) {
 
 												<div class="match-details section-background">
 													<div class="detail-row">
-														<Text variant="secondary" class="detail-label">Confidence:</Text>
-														<Text variant="primary" class="detail-value">
+														<Text variant="secondary" size="xs" weight="medium" class="detail-label">Confidence:</Text>
+														<Text variant="primary" size="md" weight="semibold" class="detail-value">
 															{(typeof match.confidence === "number"
 																? match.confidence
 																: 0).toFixed(1)}%
 														</Text>
 													</div>
 													<div class="detail-row">
-														<Text variant="secondary" class="detail-label">Raw Similarity:</Text>
-														<Text variant="primary" class="detail-value">
+														<Text variant="secondary" size="xs" weight="medium" class="detail-label">Raw Similarity:</Text>
+														<Text variant="primary" size="md" weight="semibold" class="detail-value">
 															{(typeof match.similarity === "number"
 																? match.similarity
 																: 0).toFixed(1)}%
@@ -215,15 +221,15 @@ function ResultsDisplay(props: ResultsDisplayProps) {
 												{props.traitAnalysis &&
 													props.traitAnalysis[subcultureId] && (
 														<div class="trait-analysis">
-															<button
-																type="button"
+															<Button
+																variant="ghost"
 																class="analysis-toggle input-base text-primary"
 																onClick={() => toggleExpanded(subcultureId)}
 															>
 																{isSubcultureExpanded(subcultureId)
 																	? "Hide"
 																	: "Show"} Trait Analysis
-															</button>
+															</Button>
 
 															{isSubcultureExpanded(subcultureId) && (
 																<div class="analysis-content section-background custom-scrollbar">
@@ -236,7 +242,7 @@ function ResultsDisplay(props: ResultsDisplayProps) {
 																				{analysis.matches &&
 																					analysis.matches.length > 0 && (
 																						<div class="analysis-section positive">
-																							<Text type="subheading" as="h4">
+																							<Text type="subheading" as="h4" class="analysis-title">
 																								<TargetIcon
 																									width="16"
 																									height="16"
@@ -246,7 +252,7 @@ function ResultsDisplay(props: ResultsDisplayProps) {
 																							<For each={analysis.matches}>
 																								{(matchItem) => (
 																									<div class="trait-match">
-																										<Text variant="primary" class="trait-name">
+																										<Text variant="primary" size="sm" class="trait-name">
 																											{matchItem.trait}
 																										</Text>
 																										<Text class="trait-indicator positive">
@@ -311,7 +317,7 @@ function ResultsDisplay(props: ResultsDisplayProps) {
 						</div>
 
 						<div class="all-scores-section card-base">
-							<Text type="subheading" variant="primary">All Scores</Text>
+							<Text type="subheading" variant="primary" class="all-scores-title">All Scores</Text>
 							<div class="scores-list section-background">
 								<For
 									each={Array.isArray(props.results?.scores)
@@ -333,10 +339,10 @@ function ResultsDisplay(props: ResultsDisplayProps) {
 										return (
 											<div class="score-item">
 												<div class="score-item-header">
-													<Text variant="primary" class="score-item-name">
+													<Text variant="primary" weight="medium" class="score-item-name">
 														{subcultureData?.name || subcultureName}
 													</Text>
-													<Text variant="primary" class="score-item-percentage">
+													<Text variant="primary" weight="semibold" class="score-item-percentage">
 														{typeof similarity === "number"
 															? similarity.toFixed(1)
 															: similarity}%
@@ -361,7 +367,7 @@ function ResultsDisplay(props: ResultsDisplayProps) {
 						</div>
 
 						<div class="methodology-note card-base">
-							<Text type="subheading" variant="primary">Understanding Your Results</Text>
+							<Text type="subheading" variant="primary" class="methodology-title">Understanding Your Results</Text>
 							<Text>
 								<strong>Confidence Score:</strong>{" "}
 								How confident we are in this match based on our data
@@ -377,10 +383,42 @@ function ResultsDisplay(props: ResultsDisplayProps) {
 						</div>
 
 						<div class="actions-section card-base">
-							<button type="button" class="start-over-button button-primary" onClick={props.onStartOver}>
+							<Show when={props.entryId && props.onFeedbackSubmit}>
+								<Button
+									variant="secondary"
+									onClick={() => setShowFeedbackForm(true)}
+								>
+									📝 Provide Feedback
+								</Button>
+							</Show>
+							<Button variant="primary" onClick={props.onStartOver}>
 								Take Test Again
-							</button>
+							</Button>
 						</div>
+						<Show when={showFeedbackForm() && props.entryId && props.onFeedbackSubmit}>
+							<FeedbackForm
+								entryId={props.entryId!}
+								scores={props.results?.topMatches.map((match: any) => ({
+									subcultureId: match.subcultureId || match.subcultureName || '',
+									subcultureName: match.subcultureName || match.subcultureId || '',
+									similarity: typeof match.similarity === 'number' ? match.similarity : 0,
+									confidenceAdjusted: typeof match.confidenceAdjusted === 'number' ? match.confidenceAdjusted : 0,
+									confidence: typeof match.confidence === 'number' ? match.confidence : 0,
+									marginOfError: typeof match.marginOfError === 'number' ? match.marginOfError : 0,
+									weights: match.weights || {}
+								})) || []}
+								onSubmit={async (feedback: FeedbackData) => {
+									try {
+										await props.onFeedbackSubmit!(feedback);
+										setShowFeedbackForm(false);
+									} catch (error) {
+										console.error('Error submitting feedback:', error);
+										alert('Failed to submit feedback. Please try again.');
+									}
+								}}
+								onClose={() => setShowFeedbackForm(false)}
+							/>
+						</Show>
 
 						<div class="disclaimer card-base">
 							<Text variant="secondary">

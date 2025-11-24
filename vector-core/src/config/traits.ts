@@ -1,4 +1,4 @@
-import { Question } from '../types/trait.ts';
+import { Question } from "@vector-shared/types";
 
 export const QUESTIONNAIRE_QUESTIONS: Question[] = [
 	{

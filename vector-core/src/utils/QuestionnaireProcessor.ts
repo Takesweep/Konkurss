@@ -1,4 +1,4 @@
-import { UserTraits } from '../types/user.ts';
+import { UserTraits } from "@vector-shared/types"
 import { QuestionnaireResponse } from '../types/questionnaire.ts';
 
 type HairStyle = 'wolf_cut' | 'curtain_bangs' | 'buzz_cut' | 'mullet' | 'beach_waves' | 'natural';

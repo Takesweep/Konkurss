@@ -11,14 +11,8 @@
 	padding: 2rem;
 	text-align: center;
 	border-bottom: 2px solid rgba(255, 255, 255, 0.2);
-}
-
-.app-header {
+	position: relative;
 	margin-bottom: 1rem;
-}
-
-.app-header p {
-	opacity: 0.9;
 }
 
 .app-main {
@@ -48,20 +42,6 @@
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-}
-
-.error-message button {
-	background: rgba(255, 255, 255, 0.3);
-	border: none;
-	color: white;
-	padding: 0.5rem 1rem;
-	border-radius: 4px;
-	cursor: pointer;
-	font-weight: 600;
-}
-
-.error-message button:hover {
-	background: rgba(255, 255, 255, 0.5);
 }
 
 .loading-screen {

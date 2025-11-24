@@ -1,0 +1,405 @@
+.overall-rating {
+	margin-bottom: 2rem;
+	text-align: center;
+	padding: 1.5rem;
+	background: rgba(124, 77, 255, 0.1);
+	border: 1px solid rgba(124, 77, 255, 0.2);
+	border-radius: 0.75em;
+}
+
+.star-rating {
+	margin-bottom: 1rem;
+}
+
+.star-label {
+	display: block;
+	margin-bottom: 0.75rem;
+}
+
+.stars {
+	display: flex;
+	gap: 0.25rem;
+	justify-content: center;
+	margin-bottom: 0.75rem;
+}
+
+.star {
+	background: none;
+	border: none;
+	font-size: 2rem;
+	cursor: pointer;
+	color: var(--text-tertiary);
+	padding: 0.25rem;
+	transition: all 0.2s ease;
+	transform-origin: center;
+	position: relative;
+}
+
+.star-icon {
+	display: block;
+	transition: all 0.2s ease;
+}
+
+.star .star-icon {
+	color: var(--text-tertiary);
+	transition: all 0.2s ease;
+}
+
+.star.filled .star-icon {
+	color: var(--accent-color);
+	text-shadow: 0 0 0.5em var(--accent-glow);
+}
+
+.star.hovered-empty:not(.filled) .star-icon {
+	color: color-mix(in srgb, var(--accent-color) 60%, var(--text-tertiary));
+	transform: scale(1.05);
+}
+
+.star.hovered-filled.filled .star-icon {
+	color: var(--accent-color);
+	text-shadow: 0 0 0.8em var(--accent-glow);
+	transform: scale(1.1);
+}
+
+.star:hover {
+	transform: scale(1.1);
+}
+
+.star:focus {
+	outline: 2px solid var(--accent-color);
+	outline-offset: 2px;
+	border-radius: 50%;
+}
+
+.star:focus .star-icon {
+	transform: scale(1.05);
+}
+
+.rating-description {
+	margin-top: 0.75rem;
+	font-style: italic;
+	color: var(--text-secondary);
+	font-size: 0.9rem;
+	min-height: 1.2em;
+}
+
+.subculture-feedback {
+	margin-bottom: 2rem;
+}
+
+.subculture-feedback-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 1rem;
+	padding: 1rem;
+	background: rgba(124, 77, 255, 0.05);
+	border: 1px solid rgba(124, 77, 255, 0.1);
+	border-radius: 0.75em;
+}
+
+.toggle-icon {
+	transition: transform 0.3s ease;
+	display: inline-block;
+}
+
+.toggle-icon.expanded {
+	transform: rotate(180deg);
+}
+
+.detailed-feedback-content {
+	animation: slideDown 0.3s ease;
+}
+
+.feedback-instruction {
+	margin: 0 0 1.5rem 0;
+	color: var(--text-secondary);
+	font-style: italic;
+	text-align: center;
+	font-size: 0.9rem;
+}
+
+@keyframes slideDown {
+	from {
+		opacity: 0;
+		transform: translateY(-1rem);
+		max-height: 0;
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+		max-height: 100rem;
+	}
+}
+
+.subculture-feedback-item {
+	background: rgba(0, 0, 0, 0.2);
+	border: 1px solid var(--card-border);
+	border-radius: 0.75em;
+	padding: 1.25rem;
+	margin-bottom: 1rem;
+	transition: all 0.2s ease;
+}
+
+.subculture-feedback-item:hover {
+	border-color: rgba(124, 77, 255, 0.3);
+	background: rgba(0, 0, 0, 0.3);
+}
+
+.subculture-item-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 1rem;
+}
+
+.score-badge {
+	background: var(--accent-color);
+	color: white;
+	padding: 0.25rem 0.75rem;
+	border-radius: 1em;
+	font-size: 0.8rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.03125em;
+}
+
+.feedback-row {
+	margin-bottom: 1rem;
+}
+
+.real-world-match {
+	margin-bottom: 1rem;
+}
+
+.checkbox-label {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	cursor: pointer;
+	font-size: 0.9rem;
+	color: var(--text-secondary);
+	transition: color 0.2s ease;
+}
+
+.checkbox-label:hover {
+	color: var(--text-primary);
+}
+
+.checkbox-label input[type="checkbox"] {
+	margin: 0;
+	width: 1.25rem;
+	height: 1.25rem;
+	accent-color: var(--accent-color);
+}
+
+.comment-section textarea,
+.additional-comments textarea {
+	width: 100%;
+	padding: 0.75rem;
+	border: 1px solid var(--card-border);
+	border-radius: 0.5em;
+	background: rgba(255, 255, 255, 0.02);
+	color: var(--text-primary);
+	font-family: inherit;
+	font-size: 0.9rem;
+	resize: vertical;
+	min-height: 4rem;
+	transition: all 0.2s ease;
+}
+
+.comment-section textarea:focus,
+.additional-comments textarea:focus {
+	outline: none;
+	border-color: var(--accent-color);
+	background: rgba(124, 77, 255, 0.05);
+	box-shadow: 0 0 0 2px rgba(124, 77, 255, 0.2);
+}
+
+.additional-comments {
+	margin-bottom: 2rem;
+}
+
+.form-actions {
+	display: flex;
+	gap: 1rem;
+	justify-content: flex-end;
+	padding-top: 1.5rem;
+	border-top: 1px solid var(--card-border);
+}
+
+@media (max-width: 48em) {
+	.form-actions {
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+
+	.stars {
+		gap: 0.125rem;
+	}
+
+	.star {
+		font-size: 1.75rem;
+		padding: 0.125rem;
+	}
+
+	.subculture-feedback-header {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 0.75rem;
+		text-align: center;
+	}
+
+	.subculture-item-header {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.5rem;
+	}
+
+	.subculture-feedback-item {
+		padding: 1rem;
+	}
+
+	.overall-rating {
+		padding: 1rem;
+	}
+
+	.comment-section textarea,
+	.additional-comments textarea {
+		min-height: 3rem;
+	}
+}
+
+@media (max-width: 30em) {
+	.star {
+		font-size: 1.5rem;
+		padding: 0.0625rem;
+	}
+
+	.overall-rating {
+		padding: 0.75rem;
+		margin-bottom: 1.5rem;
+	}
+
+	.subculture-feedback {
+		margin-bottom: 1.5rem;
+	}
+
+	.subculture-feedback-header {
+		padding: 0.75rem;
+	}
+
+	.subculture-feedback h3 {
+		font-size: 1rem;
+	}
+
+	.subculture-feedback-item {
+		padding: 0.75rem;
+		margin-bottom: 0.75rem;
+	}
+
+	.subculture-feedback-item h4 {
+		font-size: 1rem;
+	}
+
+	.score-badge {
+		font-size: 0.75rem;
+		padding: 0.1875rem 0.625rem;
+	}
+
+	.feedback-row {
+		margin-bottom: 0.75rem;
+	}
+
+	.real-world-match {
+		margin-bottom: 0.75rem;
+	}
+
+	.checkbox-label {
+		font-size: 0.85rem;
+		gap: 0.5rem;
+	}
+
+	.comment-section label,
+	.additional-comments label {
+		font-size: 0.85rem;
+	}
+
+	.comment-section textarea,
+	.additional-comments textarea {
+		font-size: 0.85rem;
+		padding: 0.625rem;
+		min-height: 2.5rem;
+	}
+
+	.form-actions {
+		padding-top: 1rem;
+		gap: 0.5rem;
+	}
+}
+
+@media (max-width: 20em) {
+	.stars {
+		gap: 0.0625rem;
+	}
+
+	.star {
+		font-size: 1.25rem;
+		padding: 0.0625rem;
+	}
+}
+
+.star:focus-visible {
+	outline: 2px solid var(--accent-color);
+	outline-offset: 2px;
+	border-radius: 50%;
+	background: rgba(124, 77, 255, 0.1);
+}
+
+.comment-section textarea:focus-visible,
+.additional-comments textarea:focus-visible {
+	outline: 2px solid var(--accent-color);
+	outline-offset: 2px;
+	background: rgba(124, 77, 255, 0.08);
+}
+
+.checkbox-label input[type="checkbox"]:focus-visible {
+	outline: 2px solid var(--accent-color);
+	outline-offset: 2px;
+}
+
+@media (prefers-contrast: high) {
+	.star {
+		border: 1px solid var(--text-secondary);
+		border-radius: 50%;
+	}
+
+	.star.filled {
+		border-color: var(--accent-color);
+		background: var(--accent-color);
+	}
+
+	.star:focus {
+		border-color: var(--accent-color);
+		border-width: 2px;
+	}
+
+	.comment-section textarea,
+	.additional-comments textarea {
+		border-width: 2px;
+		border-color: var(--text-primary);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.star,
+	.star:hover,
+	.star-icon {
+		transition: none;
+	}
+
+	.toggle-icon {
+		transition: none;
+	}
+}

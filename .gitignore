@@ -139,4 +139,6 @@ vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 
 vector-core/data/journal.jsonl
+vector-core/data/weights.json
+vector-core/data/weight_history.json
 !vector-core/data/.gitkeep

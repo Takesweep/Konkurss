@@ -9,6 +9,7 @@ import YesNoQuestion from "./YesNoQuestion.tsx";
 import MultipleChoiceQuestion from "./MultipleChoiceQuestion.tsx";
 import { LockIcon, WarningIcon } from "./icons/index.ts";
 import Text from "./Text.tsx";
+import Button from "./Button.tsx";
 import "./Questionnaire.css";
 
 declare global {
@@ -275,12 +276,12 @@ function Questionnaire(props: QuestionnaireProps) {
 	return (
 		<div class="questionnaire-container container-centered">
 			<form class="questionnaire-form card-base" onSubmit={handleSubmit}>
-				<Text type="heading" size="2xl" gradient>
+				<Text type="heading" size="2xl" gradient class="form-heading">
 					Tell us about yourself
 				</Text>
 
 				<div class="subcultures-section section-background">
-					<Text type="body" size="lg" as="h3">
+					<Text type="subheading" size="lg" class="section-title">
 						Which subcultures do you feel like? (Select one or more)
 					</Text>
 					<div class="subcultures-grid">
@@ -298,13 +299,18 @@ function Questionnaire(props: QuestionnaireProps) {
 										/>
 										<div class="content-area">
 											<Text
+												type="body"
 												variant="primary"
+												weight="bold"
+												size="md"
 												class="subculture-name"
 											>
 												{subcultureData.name}
 											</Text>
 											<Text
+												type="caption"
 												variant="secondary"
+												size="sm"
 												class="subculture-desc"
 											>
 												{subcultureData.description}
@@ -322,7 +328,7 @@ function Questionnaire(props: QuestionnaireProps) {
 						<For each={Object.entries(groupedQuestions())}>
 							{([category, categoryQuestions]) => (
 								<div class={`category-section ${category}`}>
-									<Text type="body" size="lg" variant="primary" as="h3">
+									<Text type="subheading" size="lg" variant="primary" class={`category-title category-${category}`}>
 										{category.charAt(0).toUpperCase() +
 											category.slice(1)} Traits
 									</Text>
@@ -372,7 +378,7 @@ function Questionnaire(props: QuestionnaireProps) {
 
 					{showWarning() && (
 						<div class="warning-message">
-							<p>
+							<Text type="body" variant="error">
 								<WarningIcon
 									width="16"
 									height="16"
@@ -381,22 +387,22 @@ function Questionnaire(props: QuestionnaireProps) {
 								<strong>Warning:</strong>{" "}
 								You cannot contribute to the public dataset
 								while hiding traits.
-							</p>
-							<p>
+							</Text>
+							<Text type="body" variant="secondary">
 								Hiding traits prevents your data from improving
 								the system for everyone. Please unhide all
 								traits to contribute publicly.
-							</p>
-							<button
-								type="button"
-								class="unhide-all-button"
+							</Text>
+							<Button
+								variant="danger"
+								size="sm"
 								onClick={() => {
 									setHiddenTraits([]);
 									setShowWarning(false);
 								}}
 							>
 								Unhide All Traits
-							</button>
+							</Button>
 						</div>
 					)}
 
@@ -408,13 +414,15 @@ function Questionnaire(props: QuestionnaireProps) {
 					</Text>
 				</div>
 
-				<button
+				<Button
+					variant="primary"
 					type="submit"
-					class="submit-button button-primary"
-					disabled={loading()}
+					size="lg"
+					fullWidth
+					loading={loading()}
 				>
-					{loading() ? "Analyzing..." : "Get My Results"}
-				</button>
+					Get My Results
+				</Button>
 			</form>
 		</div>
 	);

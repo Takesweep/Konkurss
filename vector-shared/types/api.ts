@@ -1,5 +1,6 @@
 import { QuestionnaireResponse, Question } from './questionnaire.ts';
 import { SubcultureScore, Subculture } from './subculture.ts';
+import { UserTraits } from "./user.ts";
 export interface QuestionnaireSubmissionRequest {
 	responses: QuestionnaireResponse;
 	contributionLevel: 'full' | 'private';
@@ -12,6 +13,8 @@ export interface QuestionnaireSubmissionResponse {
 	data: {
 		results: AnalysisResults;
 		entryId: string;
+		userTraits?: UserTraits;
+		contributionLevel?: 'full' | 'private';
 	};
 	error?: string;
 }
