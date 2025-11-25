@@ -1,6 +1,8 @@
-import { FeedbackData, WeightUpdate, WeightHistory, Subculture } from "@vector-shared/types";
-import { INITIAL_SUBCULTURES } from '../config/subcultures.ts';
+import { WeightUpdate, WeightHistory, Subculture, JournalEntry, UserTraits, SubcultureFeedback } from "@vector-shared/types";
+import { INITIAL_SUBCULTURES, TRAIT_MAPPINGS } from '../config/subcultures.ts';
 import { JournalManager } from './JournalManager.ts';
+import { mainCalculator, ScoreCalculator } from './ScoreCalculator.ts';
+import { TRAIT_DEFINITIONS } from "../config/traits.ts";
 
 export class WeightUpdateEngine {
 	private weightsPath = './data/weights.json';
@@ -10,20 +12,20 @@ export class WeightUpdateEngine {
 		try {
 			console.log('Starting full recalculation from initial weights...');
 			const initialWeights = [...INITIAL_SUBCULTURES];
-			const feedbackData = await this.getAllFeedbackData();
+			const journalEntries = await this.getAllJournalEntriesWithFeedback();
 
-			if (feedbackData.length === 0) {
+			if (journalEntries.length === 0) {
 				console.log('No feedback data available for recalculation');
 				return [];
 			}
 
-			console.log(`Recalculating using ${feedbackData.length} feedback entries...`);
+			console.log(`Recalculating using ${journalEntries.length} journal entries with feedback...`);
 
 			const updates: WeightUpdate[] = [];
 			for (const subculture of initialWeights) {
 				const subcultureUpdates = await this.recalculateSubcultureWeights(
 					subculture,
-					feedbackData
+					journalEntries
 				);
 				updates.push(...subcultureUpdates);
 			}
@@ -41,15 +43,14 @@ export class WeightUpdateEngine {
 
 	recalculateSubcultureWeights(
 		subculture: Subculture,
-		feedbackData: FeedbackData[]
+		journalEntries: JournalEntry[]
 	) {
 		const updates: WeightUpdate[] = [];
+		const entriesWithFeedback = journalEntries.filter(entry =>
+			entry.feedback && entry.feedback.subcultures.some((sf) => sf.subcultureId === subculture.id)
+		);
 
-		const subcultureFeedback = feedbackData
-			.flatMap(fd => fd.subcultures)
-			.filter(sf => sf.subcultureId === subculture.id);
-
-		if (subcultureFeedback.length === 0) {
+		if (entriesWithFeedback.length === 0) {
 			return updates;
 		}
 
@@ -58,7 +59,7 @@ export class WeightUpdateEngine {
 				subculture.id,
 				traitKey,
 				initialWeight as number,
-				subcultureFeedback
+				entriesWithFeedback
 			);
 
 			if (update) {
@@ -66,6 +67,10 @@ export class WeightUpdateEngine {
 				subculture.weights[traitKey] = update.newWeight;
 			}
 		}
+
+		const subcultureFeedback = entriesWithFeedback
+			.flatMap(entry => entry.feedback?.subcultures || [] as SubcultureFeedback[])
+			.filter((sf) => sf.subcultureId === subculture.id);
 
 		subculture.confidence = Math.min(1.0, subcultureFeedback.length / 50);
 		subculture.sampleSize = subcultureFeedback.length;
@@ -77,15 +82,34 @@ export class WeightUpdateEngine {
 		subcultureId: string,
 		traitKey: string,
 		baselineWeight: number,
-		feedback: FeedbackData['subcultures']
+		journalEntries: JournalEntry[]
 	) {
-		const feedbackSum = feedback.reduce((sum, sf) => {
-			const normalizedRating = (sf.accuracyRating - 3) / 2;
-			const multiplier = sf.isRealWorldMatch ? 1.5 : 1.0;
-			return sum + (normalizedRating * multiplier);
-		}, 0);
+		const relevantEntries = journalEntries.filter(entry =>
+			entry.feedback && entry.feedback.subcultures.some((sf) => sf.subcultureId === subcultureId)
+		);
 
-		const feedbackCount = feedback.length;
+		if (relevantEntries.length === 0) {
+			return null;
+		}
+
+		let feedbackSum = 0;
+		let feedbackCount = 0;
+
+		for (const entry of relevantEntries) {
+			if (!entry.feedback) continue;
+
+			const subcultureFeedback = entry.feedback.subcultures.find((sf) => sf.subcultureId === subcultureId);
+			if (!subcultureFeedback) continue;
+
+			if (!this.userHasTrait(entry.traits, traitKey)) {
+				continue;
+			}
+
+			const normalizedRating = (subcultureFeedback.accuracyRating - 3) / 2;
+			const multiplier = subcultureFeedback.isRealWorldMatch ? 1.5 : 1.0;
+			feedbackSum += normalizedRating * multiplier;
+			feedbackCount++;
+		}
 
 		if (feedbackCount === 0) {
 			return null;
@@ -113,15 +137,6 @@ export class WeightUpdateEngine {
 			timestamp: new Date().toISOString()
 		} as WeightUpdate;
 	}
-
-	// calculateWeightUpdate(
-	// 	subcultureId: string,
-	// 	traitKey: string,
-	// 	currentWeight: number,
-	// 	feedback: FeedbackData['subcultures']
-	// ): WeightUpdate | null {
-	// 	return this.calculateFromBaseline(subcultureId, traitKey, currentWeight, feedback);
-	// }
 
 	private applySmoothing(oldWeight: number, newWeight: number) {
 		// 90% old weight, 10% new weight to prevent dramatic changes
@@ -229,8 +244,33 @@ export class WeightUpdateEngine {
 				value: number;
 				confidence: number;
 				change: number;
+				isInitial?: boolean;
 			}[]> = {};
 
+			const subculturesToAdd = subcultureId && subcultureId !== 'all'
+				? INITIAL_SUBCULTURES.filter(sub => sub.id === subcultureId)
+				: INITIAL_SUBCULTURES;
+
+			subculturesToAdd.forEach(subculture => {
+				Object.entries(subculture.weights).forEach(([trait, weight]) => {
+					if (traitKey && traitKey !== 'all' && trait !== traitKey) {
+						return;
+					}
+
+					const key = `${subculture.id}_${trait}`;
+					if (!chartData[key]) {
+						chartData[key] = [];
+					}
+
+					chartData[key].push({
+						timestamp: new Date(0).toISOString(),
+						value: weight as number,
+						confidence: subculture.confidence || 0.5,
+						change: 0,
+						isInitial: true
+					});
+				});
+			});
 			filteredUpdates.forEach(update => {
 				if (!update.subcultureId || !update.traitKey || !update.timestamp) {
 					console.warn('Skipping invalid update:', update);
@@ -247,12 +287,13 @@ export class WeightUpdateEngine {
 					timestamp: update.timestamp,
 					value: update.newWeight || 0,
 					confidence: update.confidence || 0,
-					change: update.change || 0
+					change: update.change || 0,
+					isInitial: false
 				});
 			});
 
 			return Object.entries(chartData)
-				.filter(([key, data]) => data && data.length > 0)
+				.filter(([_key, data]) => data && data.length > 0)
 				.map(([key, data]) => ({
 					series: key,
 					data: data
@@ -265,16 +306,27 @@ export class WeightUpdateEngine {
 		}
 	}
 
-	private async getAllFeedbackData() {
+	private async getAllJournalEntriesWithFeedback() {
 		try {
 			const journalManager = new JournalManager();
 			const entries = await journalManager.getPublicEntries();
 			return entries
-				.filter((entry) => entry.feedback)
-				.map((entry) => entry.feedback!);
+				.filter((entry) => entry.feedback && !entry.deleted);
 		} catch (error) {
-			console.error('Error getting feedback data:', error);
+			console.error('Error getting journal entries with feedback:', error);
 			return [];
 		}
+	}
+
+	private userHasTrait(traits: UserTraits | null | undefined, traitKey: string) {
+		if (!traits) {
+			return false;
+		}
+
+		const mapping = (TRAIT_MAPPINGS as Record<string, string>)[traitKey];
+		if (!mapping) {
+			return false;
+		}
+		return mainCalculator.evaluateTraitMapping(traits, mapping, TRAIT_DEFINITIONS[ScoreCalculator.extractTraitPath(mapping) as keyof typeof TRAIT_DEFINITIONS]) === 1;
 	}
 }

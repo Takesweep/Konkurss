@@ -398,7 +398,7 @@ function ResultsDisplay(props: ResultsDisplayProps) {
 						<Show when={showFeedbackForm() && props.entryId && props.onFeedbackSubmit}>
 							<FeedbackForm
 								entryId={props.entryId!}
-								scores={props.results?.topMatches.map((match: any) => ({
+								scores={props.results?.topMatches.map((match) => ({
 									subcultureId: match.subcultureId || match.subcultureName || '',
 									subcultureName: match.subcultureName || match.subcultureId || '',
 									similarity: typeof match.similarity === 'number' ? match.similarity : 0,

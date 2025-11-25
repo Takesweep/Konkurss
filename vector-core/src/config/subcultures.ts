@@ -11,13 +11,18 @@ export const INITIAL_SUBCULTURES: Subculture[] = [
 			'features.piercings': 0.7,
 			'fashion.goth': 0.8,
 			'music.hyperpop': 0.6,
+			'music.k_pop': 0.3,
+			'music.electronic': 0.2,
 			'digitalPresence.tiktok_creator': 0.9,
 			'fashion.preppy': -0.8,
 			'features.glasses': -0.3,
 			'grooming.heavy_makeup': 0.7,
 			'fashion.thriftcore': 0.6,
 			'music.metal': 0.4,
-			'features.tattoos': 0.5
+			'features.tattoos': 0.5,
+			'hobbies.gaming': 0.7,
+			'hobbies.art': 0.5,
+			'hobbies.reading': 0.2
 		},
 		confidence: 0.7,
 		sampleSize: 500
@@ -30,6 +35,7 @@ export const INITIAL_SUBCULTURES: Subculture[] = [
 			'accessories.scrunchies': 0.8,
 			'fashion.minimalist': 0.9,
 			'skin.tone.tanned': 0.7,
+			'skin.clarity.clear': 0.6,
 			'hair.style.beach_waves': 0.6,
 			'digitalPresence.instagram_aesthetic': 0.8,
 			'fashion.goth': -0.7,
@@ -38,7 +44,9 @@ export const INITIAL_SUBCULTURES: Subculture[] = [
 			'music.indie': 0.4,
 			'bodyType.slim': 0.3,
 			'hair.color.natural': 0.6,
-			'grooming.natural': 0.7
+			'grooming.natural': 0.7,
+			'hobbies.reading': 0.4,
+			'hobbies.art': 0.3
 		},
 		confidence: 0.6,
 		sampleSize: 450
@@ -55,11 +63,12 @@ export const INITIAL_SUBCULTURES: Subculture[] = [
 			'bodyType.soft': 0.5,
 			'fashion.athletic': -0.8,
 			'music.metal': -0.6,
+			'music.indie': 0.5,
 			'hair.style.natural': 0.7,
 			'fashion.minimalist': 0.4,
 			'digitalPresence.minimal': 0.5,
 			'grooming.natural': 0.6,
-			'music.indie': 0.5
+			'hobbies.art': 0.4
 		},
 		confidence: 0.5,
 		sampleSize: 300
@@ -72,15 +81,20 @@ export const INITIAL_SUBCULTURES: Subculture[] = [
 			'bodyType.muscular': 0.9,
 			'fashion.athletic': 0.8,
 			'hobbies.gym': 0.9,
+			'hobbies.sports': 0.8,
 			'bodyType.athletic': 0.8,
 			'features.glasses': -0.3,
 			'bodyType.soft': -0.6,
 			'fashion.goth': -0.7,
 			'grooming.no_makeup': 0.4,
 			'music.electronic': 0.3,
+			'music.rap': 0.2,
 			'digitalPresence.minimal': 0.2,
+			'digitalPresence.gaming_streams': 0.1,
 			'fashion.streetwear': 0.5,
-			'hair.style.short': 0.3
+			'hair.length.short': 0.3,
+			'hobbies.reading': 0.1,
+			'hobbies.art': 0.1
 		},
 		confidence: 0.8,
 		sampleSize: 600
@@ -94,6 +108,7 @@ export const INITIAL_SUBCULTURES: Subculture[] = [
 			'fashion.goth': 0.8,
 			'grooming.heavy_makeup': 0.7,
 			'music.metal': 0.8,
+			'music.rap': 0.3,
 			'features.piercings': 0.8,
 			'fashion.preppy': -0.9,
 			'hair.style.natural': -0.5,
@@ -102,7 +117,9 @@ export const INITIAL_SUBCULTURES: Subculture[] = [
 			'music.hyperpop': 0.4,
 			'digitalPresence.tiktok_creator': 0.5,
 			'bodyType.slim': 0.3,
-			'fashion.vintage': 0.2
+			'fashion.vintage': 0.2,
+			'hobbies.gaming': 0.6,
+			'hobbies.art': 0.5
 		},
 		confidence: 0.7,
 		sampleSize: 550
@@ -116,8 +133,13 @@ export const TRAIT_MAPPINGS = {
 	'hair.style.mullet': 'hair.style === "mullet"',
 	'hair.style.beach_waves': 'hair.style === "beach_waves"',
 	'hair.style.natural': 'hair.style === "natural"',
-	'hair.style.short': 'hair.length === "short"',
+	'hair.length.short': 'hair.length === "short"',
+	'hair.length.medium': 'hair.length === "medium"',
+	'hair.length.long': 'hair.length === "long"',
 	'hair.color.dyed_bright': 'hair.color === "dyed_bright"',
+	'hair.color.dyed_natural': 'hair.color === "dyed_natural"',
+	'hair.color.bleached': 'hair.color === "bleached"',
+	'hair.color.dark': 'hair.color === "dark"',
 	'hair.color.natural': 'hair.color === "natural"',
 
 	'bodyType.athletic': 'bodyType === "athletic"',
@@ -130,7 +152,7 @@ export const TRAIT_MAPPINGS = {
 	'features.freckles': 'features.freckles',
 	'features.stretchMarks': 'features.stretchMarks',
 	'features.crookedTeeth': 'features.crookedTeeth',
-	'features.piercings': 'features.piercings.length > 0',
+	'features.piercings': 'features.piercings',
 	'features.tattoos': 'features.tattoos',
 
 	'skin.tone.pale': 'skin.tone === "pale"',
@@ -138,7 +160,9 @@ export const TRAIT_MAPPINGS = {
 	'skin.tone.dark': 'skin.tone === "dark"',
 	'skin.tone.medium': 'skin.tone === "medium"',
 	'skin.clarity.clear': 'skin.clarity === "clear"',
-	'skin.clarity.acne': 'skin.clarity === "acne"',
+	'skin.clarity.some_acne': 'skin.clarity === "some_acne"',
+	'skin.clarity.acne_prone': 'skin.clarity === "acne_prone"',
+	'skin.clarity.scars': 'skin.clarity === "scars"',
 
 	'fashion.thriftcore': 'fashion === "thriftcore"',
 	'fashion.streetwear': 'fashion === "streetwear"',
@@ -149,9 +173,10 @@ export const TRAIT_MAPPINGS = {
 	'fashion.athletic': 'fashion === "athletic"',
 
 	'grooming.natural': 'grooming === "natural"',
-	'grooming.heavy_makeup': 'grooming === "heavy"',
+	'grooming.moderate': 'grooming === "moderate"',
+	'grooming.heavy_makeup': 'grooming === "heavy_makeup"',
 	'grooming.no_makeup': 'grooming === "no_makeup"',
-	'grooming.styled_hair': 'grooming === "styled_hair"',
+
 
 	'music.hyperpop': 'music === "hyperpop"',
 	'music.metal': 'music === "metal"',
@@ -160,14 +185,16 @@ export const TRAIT_MAPPINGS = {
 	'music.rap': 'music === "rap"',
 	'music.electronic': 'music === "electronic"',
 
-	'digitalPresence.tiktok_creator': 'digitalPresence === "tiktok_creator"',
-	'digitalPresence.instagram_aesthetic': 'digitalPresence === "instagram_aesthetic"',
-	'digitalPresence.gaming_streams': 'digitalPresence === "gaming_streams"',
-	'digitalPresence.minimal': 'digitalPresence === "minimal"',
+	'digitalPresence.tiktok_creator': 'digitalPresence.tiktok_creator',
+	'digitalPresence.instagram_aesthetic': 'digitalPresence.instagram_aesthetic',
+	'digitalPresence.gaming_streams': 'digitalPresence.gaming_streams',
+	'digitalPresence.minimal': 'digitalPresence.minimal',
 
-	'accessories.scrunchies': 'accessories.includes("scrunchies")',
+	'accessories.scrunchies': 'accessories.scrunchies',
 
-	'hobbies.reading': 'hobbies.includes("reading")',
-	'hobbies.gym': 'hobbies.includes("gym")',
-	'hobbies.gaming': 'hobbies.includes("gaming")'
+	'hobbies.reading': 'hobbies.reading',
+	'hobbies.gym': 'hobbies.gym',
+	'hobbies.gaming': 'hobbies.gaming',
+	'hobbies.art': 'hobbies.art',
+	'hobbies.sports': 'hobbies.sports'
 };

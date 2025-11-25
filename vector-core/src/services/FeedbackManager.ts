@@ -13,6 +13,19 @@ export class FeedbackManager {
 			if (!this.validateFeedback(feedback)) {
 				throw new Error('Invalid feedback data');
 			}
+			const originalEntry = await this.journalManager.getEntry(entryId);
+			if (!originalEntry) {
+				throw new Error('Entry not found');
+			}
+
+			if (originalEntry.contributionLevel === 'private') {
+				const customError = new Error('Cannot submit feedback for private entries');
+				Object.defineProperty(customError, 'info', {
+					value: { type: 'private_entry' },
+					enumerable: true
+				}); // TODO: use this across the codebase
+				throw customError;
+			}
 
 			const success = await this.journalManager.addFeedbackToEntry(entryId, feedback);
 

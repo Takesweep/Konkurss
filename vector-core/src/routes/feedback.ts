@@ -55,27 +55,38 @@ router.post("/submit", async (ctx) => {
 		feedback.entryId = entryId;
 		feedback.timestamp = new Date().toISOString();
 
-		const success = await feedbackManager.submitFeedback(entryId, feedback);
+		try {
+			const success = await feedbackManager.submitFeedback(entryId, feedback);
 
-		if (success) {
-			ctx.response.body = {
-				success: true,
-				message: 'Feedback submitted successfully',
-				data: {
-					entryId,
-					timestamp: feedback.timestamp
-				}
-			};
-		} else {
-			ctx.response.status = 500;
-			ctx.response.body = {
-				success: false,
-				error: 'Failed to submit feedback'
-			};
+			if (success) {
+				ctx.response.body = {
+					success: true,
+					message: 'Feedback submitted successfully',
+					data: {
+						entryId,
+						timestamp: feedback.timestamp
+					}
+				};
+			} else {
+				ctx.response.status = 500;
+				ctx.response.body = {
+					success: false,
+					error: 'Failed to submit feedback'
+				};
+			}
+		} catch (error) {
+			if ((error as Error & { info: { type: string } })?.info?.type === 'private_entry') {
+				ctx.response.status = 403;
+				ctx.response.body = {
+					success: false,
+					error: 'Cannot submit feedback for privately submitted entries'
+				};
+			} else {
+				throw error;
+			}
 		}
-
 	} catch (error) {
-		console.error('Error submitting feedback:', error);
+		console.error('Error processing feedback submission:', error);
 		ctx.response.status = 500;
 		ctx.response.body = {
 			success: false,

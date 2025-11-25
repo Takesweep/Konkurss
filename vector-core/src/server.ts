@@ -4,7 +4,6 @@ import { load } from "https://deno.land/std@0.208.0/dotenv/mod.ts";
 
 import questionnaireRouter from "./routes/questionnaire.ts";
 import subculturesRouter from "./routes/subcultures.ts";
-import traitsRouter from "./routes/traits.ts";
 import feedbackRouter from "./routes/feedback.ts";
 import adminRouter from "./routes/admin.ts";
 import { batchJobManager } from "./services/BatchJobManager.ts";
@@ -54,7 +53,6 @@ router.get("/api", (ctx) => {
 			api: "/api",
 			questionnaire: "/api/questionnaire",
 			subcultures: "/api/subcultures",
-			traits: "/api/traits",
 			feedback: "/api/feedback",
 			admin: "/api/admin"
 		}
@@ -65,8 +63,6 @@ router.use("/api/questionnaire", questionnaireRouter.routes());
 router.use("/api/questionnaire", questionnaireRouter.allowedMethods());
 router.use("/api/subcultures", subculturesRouter.routes());
 router.use("/api/subcultures", subculturesRouter.allowedMethods());
-router.use("/api/traits", traitsRouter.routes());
-router.use("/api/traits", traitsRouter.allowedMethods());
 router.use("/api/feedback", feedbackRouter.routes());
 router.use("/api/feedback", feedbackRouter.allowedMethods());
 router.use("/api/admin", adminRouter.routes());

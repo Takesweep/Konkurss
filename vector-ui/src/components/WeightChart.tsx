@@ -6,6 +6,7 @@ interface ChartDataPoint {
 	value: number;
 	confidence: number;
 	change: number;
+	isInitial?: boolean;
 }
 
 interface ChartSeries {
@@ -143,7 +144,6 @@ export const WeightChart = (props: WeightChartProps) => {
 
 			ctx.stroke();
 
-			ctx.fillStyle = color;
 			series.data.forEach(point => {
 				if (point.value === undefined || point.value === null) return;
 
@@ -153,9 +153,18 @@ export const WeightChart = (props: WeightChartProps) => {
 				const x = padding.left + ((time - minTime) / timeRange) * chartWidth;
 				const y = padding.top + ((maxY - point.value) / yRange) * chartHeight;
 
-				ctx.beginPath();
-				ctx.arc(x, y, 3, 0, 2 * Math.PI);
-				ctx.fill();
+				if (point.isInitial) {
+					ctx.fillStyle = color;
+					ctx.strokeStyle = '#ffffff';
+					ctx.lineWidth = 2;
+					ctx.fillRect(x - 4, y - 4, 8, 8);
+					ctx.strokeRect(x - 4, y - 4, 8, 8);
+				} else {
+					ctx.fillStyle = color;
+					ctx.beginPath();
+					ctx.arc(x, y, 3, 0, 2 * Math.PI);
+					ctx.fill();
+				}
 			});
 		});
 
@@ -274,25 +283,42 @@ export const WeightChart = (props: WeightChartProps) => {
 					>
 						<div><strong>{hoveredPoint()!.series}</strong></div>
 						<div>Value: {hoveredPoint()!.data.value.toFixed(3)}</div>
-						<div>Time: {new Date(hoveredPoint()!.data.timestamp).toLocaleString()}</div>
+						<div>Time: {hoveredPoint()!.data.isInitial ? 'Initial Weight' : new Date(hoveredPoint()!.data.timestamp).toLocaleString()}</div>
 						<div>Change: {hoveredPoint()!.data.change > 0 ? '+' : ''}{hoveredPoint()!.data.change.toFixed(3)}</div>
 						<div>Confidence: {(hoveredPoint()!.data.confidence * 100).toFixed(1)}%</div>
+						<Show when={hoveredPoint()!.data.isInitial}>
+							<div style="color: #4ECDC4; font-weight: bold;">★ Initial Weight</div>
+						</Show>
 					</div>
 				</Show>
 			</div>
 
 			<div class="legend">
-				<For each={props.chartData}>
-					{(series, seriesIndex) => (
-						<div class="legend-item">
-							<div
-								class="legend-color"
-								style={{ background: colors[seriesIndex() % colors.length] }}
-							/>
-							<span>{series.series}</span>
-						</div>
-					)}
-				</For>
+				<div class="legend-section">
+					<div class="legend-title">Series:</div>
+					<For each={props.chartData}>
+						{(series, seriesIndex) => (
+							<div class="legend-item">
+								<div
+									class="legend-color"
+									style={{ background: colors[seriesIndex() % colors.length] }}
+								/>
+								<span>{series.series}</span>
+							</div>
+						)}
+					</For>
+				</div>
+				<div class="legend-section">
+					<div class="legend-title">Point Types:</div>
+					<div class="legend-item">
+						<div class="legend-point-initial"></div>
+						<span>Initial Weight</span>
+					</div>
+					<div class="legend-item">
+						<div class="legend-point-regular"></div>
+						<span>Updated Weight</span>
+					</div>
+				</div>
 			</div>
 		</div>
 	);

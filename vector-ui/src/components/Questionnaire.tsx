@@ -139,13 +139,6 @@ function Questionnaire(props: QuestionnaireProps) {
 			return;
 		}
 
-		if (publicContribution() && hiddenTraits().length > 0) {
-			alert(
-				"You cannot contribute to the public dataset while hiding traits. Hiding traits prevents your data from improving the system for everyone. Please unhide traits to contribute or disable public contribution.",
-			);
-			return;
-		}
-
 		setLoading(true);
 		setHasSubmitted(true);
 
