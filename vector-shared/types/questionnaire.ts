@@ -1,13 +1,20 @@
+export interface QuestionOption {
+	label: string;
+	value: string;
+	weights?: Record<string, number>;
+}
+
 export interface Question {
 	id: string;
-	type: 'slider' | 'yes_no' | 'multiple_choice' | 'text';
-	category: 'physical' | 'style' | 'behavioral';
 	text: string;
-	sensitive?: boolean;
-	options?: string[];
+	type: 'single' | 'multiple' | 'slider' | 'yes_no' | 'multiple_choice';
+	category: string;
+	options?: QuestionOption[] | string[];
 	min?: number;
 	max?: number;
 	step?: number;
+	weights?: Record<string, number>;
+	sensitive?: boolean;
 	traitMapping?: string;
 }
 
@@ -19,12 +26,10 @@ export interface ConsentStep {
 	id: string;
 	title: string;
 	description: string;
-	type: 'info' | 'confirmation' | 'selection';
+	type: 'info' | 'selection' | 'confirmation';
 	required: boolean;
 }
 
 export interface ConsentFlow {
-	currentStep: number;
 	steps: ConsentStep[];
-	completed: boolean;
 }

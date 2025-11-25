@@ -1,173 +1,115 @@
-import { UserTraits, Subculture, SubcultureScore } from "@vector-shared/types";
-import { INITIAL_SUBCULTURES, TRAIT_MAPPINGS } from '../config/subcultures.ts';
+import { UserTraits, Subculture, SubcultureScore, QuestionnaireResponse } from "@vector-shared/types";
+import { INITIAL_SUBCULTURES } from '../config/subcultures.ts';
+import { QUESTIONS, Question } from '../data/questions.ts';
 
 export class ScoreCalculator {
 	private subcultures: Map<string, Subculture> = new Map();
-	private weightsPath = './data/weights.json';
 
 	constructor() {
-		this.loadWeights();
+		INITIAL_SUBCULTURES.forEach(sub => this.subcultures.set(sub.id, sub));
 	}
 
-	async loadWeights() {
-		try {
-			const data = await Deno.readTextFile(this.weightsPath);
-			const parsed = JSON.parse(data);
-			const dynamicSubcultures = parsed.subcultures || INITIAL_SUBCULTURES;
-			this.subcultures.clear();
-			dynamicSubcultures.forEach((sub: Subculture) => {
-				this.subcultures.set(sub.id, sub);
-			});
+	calculateScores(responses: QuestionnaireResponse | UserTraits): SubcultureScore[] {
+		const scores = new Map<string, number>();
+		const maxPossibleScores = new Map<string, number>();
 
-			console.log(`Loaded ${dynamicSubcultures.length} subcultures with dynamic weights`);
-		} catch (error) {
-			console.log('No dynamic weights found, using initial weights:', error);
-			INITIAL_SUBCULTURES.forEach(sub => this.subcultures.set(sub.id, sub));
-		}
-	}
+		// Initialize scores
+		this.subcultures.forEach(sub => {
+			scores.set(sub.id, 0);
+			maxPossibleScores.set(sub.id, 0);
+		});
 
-	calculateCosineSimilarity(
-		userVector: number[],
-		subcultureVector: number[]
-	): number {
-		if (userVector.length !== subcultureVector.length) {
-			return 0;
-		}
+		// Calculate scores and max possible scores
+		QUESTIONS.forEach(question => {
+			const responseValue = responses[question.id];
 
-		const dotProduct = userVector.reduce((sum, val, i) => sum + val * subcultureVector[i], 0);
-		const userMagnitude = Math.sqrt(userVector.reduce((sum, val) => sum + val * val, 0));
-		const subcultureMagnitude = Math.sqrt(subcultureVector.reduce((sum, val) => sum + val * val, 0));
-
-		return userMagnitude === 0 || subcultureMagnitude === 0 ? 0 : dotProduct / (userMagnitude * subcultureMagnitude);
-	}
-
-	calculateConfidenceInterval(
-		similarity: number,
-		sampleSize: number
-	): { score: number; marginOfError: number; lower: number; upper: number } {
-		const n = Math.max(sampleSize, 10);
-
-		const sampleSizeAdjustment = Math.min(1.0, n / 100);
-		const adjustedSimilarity = similarity * (0.7 + 0.3 * sampleSizeAdjustment);
-
-		const marginOfError = (1 - sampleSizeAdjustment) * 0.2;
-
-		const adjustedSimilarityPercent = Math.max(0, adjustedSimilarity * 100);
-		const marginOfErrorPercent = marginOfError * 100;
-
-		return {
-			score: adjustedSimilarityPercent,
-			marginOfError: marginOfErrorPercent,
-			lower: Math.max(0, adjustedSimilarityPercent - marginOfErrorPercent),
-			upper: Math.min(100, adjustedSimilarityPercent + marginOfErrorPercent)
-		};
-	}
-
-	convertTraitsToVector(traits: UserTraits): number[] {
-		const vector: number[] = [];
-
-		for (const [traitKey, mapping] of Object.entries(TRAIT_MAPPINGS)) {
-			const value = this.evaluateTraitMapping(traits, mapping);
-			vector.push(value);
-		}
-
-		return vector;
-	}
-
-	private evaluateTraitMapping(traits: UserTraits, mapping: string): number {
-		try {
-			if (mapping.includes(' === ')) {
-				const [path, value] = mapping.split(' === ').map(s => s.trim().replace(/['"]/g, ''));
-				const traitValue = this.getNestedValue(traits, path);
-				return traitValue === value ? 1 : 0;
-			}
-
-			if (mapping.includes(' > ')) {
-				const [path, _operator, valueStr] = mapping.split(' ');
-				const traitValue = this.getNestedValue(traits, path);
-				const value = parseFloat(valueStr);
-				return (typeof traitValue === 'number' && traitValue > value) ? 1 : 0;
-			}
-
-			if (mapping.includes('.includes')) {
-				const [path, value] = mapping.split('.includes').map(s => s.trim().replace(/[()]/g, ''));
-				const traitValue = this.getNestedValue(traits, path);
-				return (Array.isArray(traitValue) && traitValue.includes(value.replace(/['"]/g, ''))) ? 1 : 0;
-			}
-
-			if (typeof this.getNestedValue(traits, mapping) === 'boolean') {
-				const traitValue = this.getNestedValue(traits, mapping);
-				return traitValue ? 1 : 0;
-			}
-
-			const pathParts = mapping.split('.');
-			if (pathParts.length >= 3) {
-				const expectedValue = pathParts[pathParts.length - 1];
-				const traitPath = pathParts.slice(0, -1).join('.');
-				const traitValue = this.getNestedValue(traits, traitPath);
-
-				if (traitValue !== undefined && traitValue !== null) {
-					return traitValue === expectedValue ? 1 : 0;
-				}
-			}
-
-			return 0;
-		} catch (error) {
-			console.error(`Error evaluating trait mapping ${mapping}:`, error);
-			return 0;
-		}
-	}
-
-	private getNestedValue(obj: UserTraits, path: string): unknown {
-		return path.split('.').reduce((current: unknown, key) => {
-			if (current && typeof current === 'object') {
-				return (current as Record<string, unknown>)[key];
-			}
-			return undefined;
-		}, obj);
-	}
-
-	calculateScores(userTraits: UserTraits): SubcultureScore[] {
-		const scores: SubcultureScore[] = [];
-
-		for (const subculture of this.subcultures.values()) {
-			const alignedUserVector: number[] = [];
-			const alignedSubcultureVector: number[] = [];
-
-			for (const [traitKey, weight] of Object.entries(subculture.weights)) {
-				const mapping = (TRAIT_MAPPINGS as Record<string, string>)[traitKey];
-				if (mapping) {
-					const userValue = this.evaluateTraitMapping(userTraits, mapping);
-					alignedUserVector.push(userValue);
-					alignedSubcultureVector.push(weight as number);
-				}
-			}
-
-			const similarity = this.calculateCosineSimilarity(alignedUserVector, alignedSubcultureVector);
-			const confidence = this.calculateConfidenceInterval(similarity, subculture.sampleSize);
-
-			if (scores.length === 0) {
-				console.log(`Debug - ${subculture.name}:`, {
-					userVector: alignedUserVector,
-					subcultureVector: alignedSubcultureVector,
-					rawSimilarity: similarity,
-					adjustedScore: confidence.score,
-					confidence: subculture.confidence
+			// Calculate Max Possible Scores
+			if (question.type === 'single') {
+				// For single choice, add the max weight available for this subculture among options
+				this.subcultures.forEach(sub => {
+					let maxWeight = 0;
+					question.options?.forEach(option => {
+						const w = option.weights?.[sub.id as keyof typeof option.weights] || 0;
+						if (w > maxWeight) maxWeight = w;
+					});
+					maxPossibleScores.set(sub.id, (maxPossibleScores.get(sub.id) || 0) + maxWeight);
+				});
+			} else if (question.type === 'multiple') {
+				// For multiple choice, add all positive weights (assuming user could pick all good ones)
+				// Or maybe just the max? Let's assume additive for now.
+				this.subcultures.forEach(sub => {
+					question.options?.forEach(option => {
+						const w = option.weights?.[sub.id as keyof typeof option.weights] || 0;
+						if (w > 0) {
+							maxPossibleScores.set(sub.id, (maxPossibleScores.get(sub.id) || 0) + w);
+						}
+					});
+				});
+			} else if (question.type === 'slider') {
+				this.subcultures.forEach(sub => {
+					const w = question.weights?.[sub.id as keyof typeof question.weights] || 0;
+					if (w > 0) {
+						maxPossibleScores.set(sub.id, (maxPossibleScores.get(sub.id) || 0) + w);
+					}
 				});
 			}
 
-			scores.push({
-				subcultureId: subculture.id,
-				subcultureName: subculture.name,
-				similarity: confidence.score,
-				confidenceAdjusted: confidence.score * subculture.confidence,
-				confidence: subculture.confidence * 100,
-				marginOfError: confidence.marginOfError,
-				weights: subculture.weights
-			});
-		}
+			// Calculate Actual Scores
+			if (responseValue === undefined || responseValue === null) return;
 
-		return scores.sort((a, b) => b.confidenceAdjusted - a.confidenceAdjusted);
+			if (question.type === 'single' || question.type === 'multiple') {
+				const selectedValues = Array.isArray(responseValue) ? responseValue : [responseValue];
+
+				question.options?.forEach(option => {
+					if (selectedValues.includes(option.value)) {
+						Object.entries(option.weights || {}).forEach(([subId, weight]) => {
+							if (scores.has(subId)) {
+								scores.set(subId, (scores.get(subId) || 0) + weight);
+							}
+						});
+					}
+				});
+			} else if (question.type === 'slider') {
+				const value = Number(responseValue);
+				const max = question.max || 100;
+				const ratio = value / max;
+
+				Object.entries(question.weights || {}).forEach(([subId, weight]) => {
+					if (scores.has(subId)) {
+						scores.set(subId, (scores.get(subId) || 0) + (weight * ratio));
+					}
+				});
+			}
+		});
+
+		// Convert to SubcultureScore array
+		const results: SubcultureScore[] = [];
+		this.subcultures.forEach(sub => {
+			const rawScore = scores.get(sub.id) || 0;
+			const maxScore = maxPossibleScores.get(sub.id) || 1; // Avoid division by zero
+			
+			// Normalize to 0-100
+			// If rawScore is negative, it stays negative or 0? Let's allow negative for "anti-match" but clamp at 0 for display usually.
+			// But similarity implies 0-1 or 0-100.
+			// Let's map: 0 to maxScore -> 0 to 100.
+			// Negative scores -> 0.
+			
+			let percentage = (rawScore / maxScore) * 100;
+			if (percentage < 0) percentage = 0;
+			if (percentage > 100) percentage = 100;
+
+			results.push({
+				subcultureId: sub.id,
+				subcultureName: sub.name,
+				similarity: percentage,
+				confidenceAdjusted: percentage, // Simplified
+				confidence: sub.confidence * 100,
+				marginOfError: 0,
+				weights: sub.weights
+			});
+		});
+
+		return results.sort((a, b) => b.similarity - a.similarity);
 	}
 
 	getTopMatches(scores: SubcultureScore[], count: number = 3): SubcultureScore[] {
@@ -182,44 +124,46 @@ export class ScoreCalculator {
 		return Array.from(this.subcultures.values());
 	}
 
-	generateTraitAnalysis(userTraits: UserTraits, subculture: Subculture): {
+	generateTraitAnalysis(responses: QuestionnaireResponse | UserTraits, subculture: Subculture): {
 		matches: Array<{ trait: string; weight: number; userValue: number }>;
 		conflicts: Array<{ trait: string; weight: number; userValue: number }>;
 	} {
-		const matches = [];
-		const conflicts = [];
+		const matches: Array<{ trait: string; weight: number; userValue: number }> = [];
+		const conflicts: Array<{ trait: string; weight: number; userValue: number }> = [];
 
-		for (const [traitKey, weight] of Object.entries(subculture.weights)) {
-			if (Math.abs(weight as number) > 0.01) {
-				const mapping = (TRAIT_MAPPINGS as Record<string, string>)[traitKey];
-				if (mapping) {
-					const userValue = this.evaluateTraitMapping(userTraits, mapping);
-					const product = userValue * (weight as number);
+		QUESTIONS.forEach(question => {
+			const responseValue = responses[question.id];
+			if (responseValue === undefined || responseValue === null) return;
 
-					if (product > 0.01) {
-						matches.push({
-							trait: traitKey.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()),
-							weight: weight as number,
-							userValue
-						});
-					} else if (product < -0.01) {
-						conflicts.push({
-							trait: traitKey.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()),
-							weight: weight as number,
-							userValue
-						});
+			if (question.type === 'single' || question.type === 'multiple') {
+				const selectedValues = Array.isArray(responseValue) ? responseValue : [responseValue];
+				question.options?.forEach(option => {
+					if (selectedValues.includes(option.value)) {
+						const weight = option.weights?.[subculture.id as keyof typeof option.weights] || 0;
+						if (weight > 0) {
+							matches.push({ trait: option.label, weight, userValue: 1 });
+						} else if (weight < 0) {
+							conflicts.push({ trait: option.label, weight, userValue: 1 });
+						}
 					}
+				});
+			} else if (question.type === 'slider') {
+				const value = Number(responseValue);
+				const max = question.max || 100;
+				const ratio = value / max;
+				const weight = question.weights?.[subculture.id as keyof typeof question.weights] || 0;
+				
+				if (weight > 0 && ratio > 0.5) {
+					matches.push({ trait: question.text, weight: weight * ratio, userValue: ratio });
+				} else if (weight < 0 && ratio > 0.5) {
+					conflicts.push({ trait: question.text, weight: weight * ratio, userValue: ratio });
 				}
 			}
-		}
+		});
 
 		return {
-			matches: matches.slice(0, 3),
-			conflicts: conflicts.slice(0, 3)
+			matches: matches.sort((a, b) => b.weight - a.weight).slice(0, 3),
+			conflicts: conflicts.sort((a, b) => a.weight - b.weight).slice(0, 3)
 		};
-	}
-
-	async reloadWeights(): Promise<void> {
-		await this.loadWeights();
 	}
 }

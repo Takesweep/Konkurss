@@ -1,0 +1,16 @@
+1. Zainstaluj deno{
+    - Otwórz powershell
+    - wklej: irm https://deno.land/install.ps1 | iex
+    - zamknij terminal
+   
+}Otwórz terminal
+2. Przejdź do folderu z projektem i cd vector-core
+3. Wpisz deno i
+4. Wklej copy .env.example .env
+5. Wpisz deno run --allow-all src/server.ts
+Otworz drugi terminal, (nie zamykaj pierwszego)
+6. Przejdź do głownego katalogu i cd vector-ui
+7. Wpisz deno i
+8. Wpisz deno run dev
+9. Skopiuj Local: do Przeglądarki (Pasek URL)
+

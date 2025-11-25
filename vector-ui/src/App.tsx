@@ -48,7 +48,33 @@ function App() {
 				// const traitsData = await traitsRes.json();
 				const subculturesData = await subculturesRes.json();
 				// setTraits(traitsData.traits || {});
-				setSubcultures(subculturesData.subcultures || {});
+				
+				// Convert array to record if needed
+				const subculturesArray = subculturesData.subcultures || [];
+				const subculturesRecord = Array.isArray(subculturesArray) 
+					? subculturesArray.reduce((acc: Record<string, Subculture>, sub: Subculture) => {
+						acc[sub.id] = sub;
+						return acc;
+					}, {})
+					: subculturesArray;
+					
+				setSubcultures(subculturesRecord);
+
+				// Check for result ID in URL
+				const urlParams = new URLSearchParams(window.location.search);
+				const resultId = urlParams.get("result");
+				if (resultId) {
+					const savedResult = localStorage.getItem(`vector_result_${resultId}`);
+					if (savedResult) {
+						try {
+							const parsedResult = JSON.parse(savedResult);
+							setResults(parsedResult);
+							setCurrentScreen("results");
+						} catch (e) {
+							console.error("Failed to parse saved result", e);
+						}
+					}
+				}
 			} catch (err) {
 				console.error("Error loading initial data:", err);
 				setError("Failed to load application data");
@@ -78,8 +104,16 @@ function App() {
 			const result = await response.json();
 
 			if (result.success) {
-				setResults(result.data as QuestionnaireSubmissionResponse["data"]);
+				const resultData = result.data as QuestionnaireSubmissionResponse["data"];
+				setResults(resultData);
 				setCurrentScreen("results");
+
+				// Save to localStorage and update URL
+				if (resultData.entryId) {
+					localStorage.setItem(`vector_result_${resultData.entryId}`, JSON.stringify(resultData));
+					const newUrl = `${window.location.pathname}?result=${resultData.entryId}`;
+					window.history.pushState({ path: newUrl }, "", newUrl);
+				}
 			} else {
 				setError(result.error || "Failed to submit questionnaire");
 				setCurrentScreen("questionnaire");
@@ -99,6 +133,8 @@ function App() {
 		setCurrentScreen("questionnaire");
 		setResults(null);
 		setError(null);
+		// Clear URL param
+		window.history.pushState({}, "", window.location.pathname);
 	};
 
 	const handleStartTest = () => {

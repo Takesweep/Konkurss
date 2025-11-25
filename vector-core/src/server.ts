@@ -83,7 +83,7 @@ app.use((ctx) => {
 	};
 });
 
-const PORT = parseInt(Deno.env.get("PORT") || "8000");
+const PORT = parseInt(Deno.env.get("PORT") || "5000");
 
 console.log(`🚀 ASAT API Server starting on port ${PORT}`);
 console.log(`📊 Health check: http://localhost:${PORT}/health`);

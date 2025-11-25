@@ -24,10 +24,27 @@ interface ResultsDisplayProps {
 function ResultsDisplay(props: ResultsDisplayProps) {
 	const [expandedScore, setExpandedScore] = createSignal<string | null>(null);
 	const [showFeedbackForm, setShowFeedbackForm] = createSignal(false);
+	const [copyButtonText, setCopyButtonText] = createSignal("Copy Result Link");
 
 	const getSubcultureInfo = createMemo(() => {
 		return props.subcultures || {};
 	});
+
+	const handleCopyLink = async () => {
+		const url = props.entryId
+			? `${window.location.origin}${window.location.pathname}?result=${props.entryId}`
+			: window.location.href;
+
+		try {
+			await navigator.clipboard.writeText(url);
+			setCopyButtonText("Copied!");
+			setTimeout(() => setCopyButtonText("Copy Result Link"), 2000);
+		} catch (err) {
+			console.error("Failed to copy link:", err);
+			setCopyButtonText("Failed to copy");
+			setTimeout(() => setCopyButtonText("Copy Result Link"), 2000);
+		}
+	};
 
 	const validateResults = (results: AnalysisResults | undefined) => {
 		if (!results) {
@@ -391,6 +408,9 @@ function ResultsDisplay(props: ResultsDisplayProps) {
 									📝 Provide Feedback
 								</Button>
 							</Show>
+							<Button variant="secondary" onClick={handleCopyLink}>
+								🔗 {copyButtonText()}
+							</Button>
 							<Button variant="primary" onClick={props.onStartOver}>
 								Take Test Again
 							</Button>

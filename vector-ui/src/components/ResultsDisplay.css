@@ -371,6 +371,10 @@
 	margin-bottom: clamp(1.5rem, 3vw, 2rem);
 	padding: clamp(1.25rem, 3vw, 1.5625rem);
 	border-top: none;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 1rem;
 }
 
 .disclaimer {

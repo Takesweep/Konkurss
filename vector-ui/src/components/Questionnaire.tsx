@@ -59,7 +59,7 @@ function Questionnaire(props: QuestionnaireProps) {
 				const initialResponses: QuestionnaireResponse = {};
 				questions.forEach((question: Question) => {
 					if (question.type === 'slider') {
-						initialResponses[question.id] = 0.5;
+						initialResponses[question.id] = (question.min || 0) + ((question.max || 100) - (question.min || 0)) / 2;
 					}
 				});
 				batch(() => {
@@ -107,8 +107,8 @@ function Questionnaire(props: QuestionnaireProps) {
 			"hair_style",
 			"hair_color",
 			"body_type",
-			"fashion_style",
-			"music_taste",
+			"clothing_style",
+			"music_genre",
 		];
 
 		const errors = [];
@@ -172,24 +172,13 @@ function Questionnaire(props: QuestionnaireProps) {
 			"hair_style",
 			"hair_color",
 			"body_type",
-			"fashion_style",
-			"music_taste",
+			"clothing_style",
+			"music_genre",
 		].includes(question.id);
 
 		switch (question.type) {
-			case "yes_no":
-				return (
-					<YesNoQuestion
-						question={question}
-						onChange={handleResponseChange}
-						responses={responses()}
-						canHide={question.sensitive}
-						isHidden={isHidden}
-						onToggleHide={toggleHiddenTrait}
-						hasError={hasError}
-						isRequired={isRequired}
-					/>
-				);
+			case "single":
+			case "multiple":
 			case "multiple_choice":
 				return (
 					<MultipleChoiceQuestion
@@ -235,19 +224,20 @@ function Questionnaire(props: QuestionnaireProps) {
 						<div class="slider-container">
 							<TraitSlider
 								min={question.min || 0}
-								max={question.max || 1}
-								step={question.step || 0.1}
+								max={question.max || 100}
+								step={question.step || 1}
 								value={(() => {
-									const responseValue = responses()[question.id] ?? 0.5;
-									return typeof responseValue === 'number' ? responseValue : 0.5;
+									const responseValue = responses()[question.id];
+									const defaultVal = (question.min || 0) + ((question.max || 100) - (question.min || 0)) / 2;
+									return typeof responseValue === 'number' ? responseValue : defaultVal;
 								})()}
 								onChange={(value: number) =>
 									handleResponseChange(question.id, value)}
 							/>
 							<Text variant="primary" class="trait-value">
-								{typeof (responses()[question.id] ?? 0.5) === 'number'
-									? (responses()[question.id] as number).toFixed(1)
-									: '0.5'}
+								{typeof (responses()[question.id]) === 'number'
+									? (responses()[question.id] as number).toFixed(0)
+									: ((question.min || 0) + ((question.max || 100) - (question.min || 0)) / 2).toFixed(0)}
 							</Text>
 						</div>
 					</div>
