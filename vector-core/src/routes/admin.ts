@@ -112,7 +112,7 @@ router.get("/weights/status", async (ctx) => {
 
 router.get("/weights/history", async (ctx) => {
 	try {
-		const { limit = '100' } = ctx.request.url.searchParams as any;
+		const limit = ctx.request.url.searchParams.get('limit') || '100';
 
 		const history = await weightUpdateEngine.getWeightHistory(parseInt(limit));
 

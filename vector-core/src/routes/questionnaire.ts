@@ -1,11 +1,10 @@
 import { Router } from "@oak/oak";
-import { ScoreCalculator } from "../services/ScoreCalculator.ts";
+import { mainCalculator } from "../services/ScoreCalculator.ts";
 import { JournalManager } from "../services/JournalManager.ts";
 import { QuestionnaireResponse, QUESTIONNAIRE_QUESTIONS } from "../types/questionnaire.ts";
 import { QuestionnaireProcessor } from "../utils/QuestionnaireProcessor.ts";
 
 const router = new Router();
-const scoreCalculator = new ScoreCalculator();
 const journalManager = new JournalManager();
 
 router.post("/score", async (ctx) => {
@@ -22,8 +21,8 @@ router.post("/score", async (ctx) => {
 			return;
 		}
 
-		const scores = scoreCalculator.calculateScores(traits);
-		const topMatches = scoreCalculator.getTopMatches(scores, 3);
+		const scores = await mainCalculator.calculateScores(traits);
+		const topMatches = mainCalculator.getTopMatches(scores, 3);
 
 		ctx.response.body = {
 			success: true,
@@ -94,14 +93,17 @@ router.post("/submit", async (ctx) => {
 		}
 		const userTraits = QuestionnaireProcessor.convertToUserTraits(responses);
 
-		const scores = scoreCalculator.calculateScores(userTraits);
-		const topMatches = scoreCalculator.getTopMatches(scores, 3);
+		const scores = await mainCalculator.calculateScores(userTraits);
+		const topMatches = mainCalculator.getTopMatches(scores, 3);
 
-		const traitAnalysis: Record<string, any> = {};
+		const traitAnalysis: Record<string, {
+			matches: Array<{ trait: string; weight: number; userValue: number }>;
+			conflicts: Array<{ trait: string; weight: number; userValue: number }>;
+		}> = {};
 		for (const score of scores) {
-			const subculture = scoreCalculator.getSubculture(score.subcultureId);
+			const subculture = mainCalculator.getSubculture(score.subcultureId);
 			if (subculture) {
-				traitAnalysis[score.subcultureId] = scoreCalculator.generateTraitAnalysis(userTraits, subculture);
+				traitAnalysis[score.subcultureId] = mainCalculator.generateTraitAnalysis(userTraits, subculture);
 			}
 		}
 		let entryId = null;

@@ -8,7 +8,7 @@ export interface Question {
 	min?: number;
 	max?: number;
 	step?: number;
-	traitMapping?: string;
+	traitInput?: string;
 }
 
 export interface QuestionnaireResponse {

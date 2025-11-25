@@ -1,4 +1,4 @@
-import { assertEquals, assert } from "https://deno.land/std@0.208.0/assert/mod.ts";
+import { assertEquals, assert } from "@std/assert";
 import { QuestionnaireProcessor } from "../src/utils/QuestionnaireProcessor.ts";
 
 Deno.test("QuestionnaireProcessor - convertToUserTraits", () => {
@@ -72,14 +72,14 @@ Deno.test("QuestionnaireProcessor - getMultipleChoiceValue", () => {
 	const responses = {
 		fashion_style: "Vintage",
 		music_taste: ["Metal", "Rock"],
-		digital_presence: "TikTok creator"
+		is_tiktok_creator: "yes"
 	};
 
 	const userTraits = QuestionnaireProcessor.convertToUserTraits(responses);
 
 	assertEquals(userTraits.fashion, "vintage");
 	assertEquals(userTraits.music, "metal");
-	assertEquals(userTraits.digitalPresence, "tiktok_creator");
+	assertEquals(userTraits.digitalPresence.tiktok_creator, true);
 });
 
 Deno.test("QuestionnaireProcessor - default values", () => {
@@ -93,5 +93,5 @@ Deno.test("QuestionnaireProcessor - default values", () => {
 	assertEquals(userTraits.bodyType, "slim");
 	assertEquals(userTraits.fashion, "minimalist");
 	assertEquals(userTraits.music, "indie");
-	assertEquals(userTraits.digitalPresence, "minimal");
+	assertEquals(userTraits.digitalPresence.minimal, true);
 });

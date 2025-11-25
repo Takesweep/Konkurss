@@ -10,21 +10,34 @@ export interface UserTraits {
 		freckles: boolean;
 		stretchMarks: boolean;
 		crookedTeeth: boolean;
-		piercings: string[];
+		piercings: boolean;
 		tattoos: boolean;
 	};
 	skin: {
 		tone: 'pale' | 'tanned' | 'dark' | 'medium';
-		clarity: 'clear' | 'acne' | 'scars';
+		clarity: 'clear' | 'some_acne' | 'acne_prone' | 'scars';
 	};
 
 	fashion: 'thriftcore' | 'streetwear' | 'vintage' | 'minimalist' | 'goth' | 'preppy' | 'athletic';
-	accessories: string[];
-	grooming: 'natural' | 'heavy_makeup' | 'no_makeup' | 'styled_hair';
+	accessories: {
+		scrunchies: boolean;
+	};
+	grooming: 'natural' | 'moderate' | 'heavy_makeup' | 'no_makeup';
 
 	music: 'hyperpop' | 'metal' | 'k_pop' | 'indie' | 'rap' | 'electronic';
-	hobbies: string[];
-	digitalPresence: 'tiktok_creator' | 'instagram_aesthetic' | 'gaming_streams' | 'minimal';
+	hobbies: {
+		reading: boolean;
+		gaming: boolean;
+		gym: boolean;
+		art: boolean;
+		sports: boolean;
+	};
+	digitalPresence: {
+		tiktok_creator: boolean;
+		instagram_aesthetic: boolean;
+		gaming_streams: boolean;
+		minimal: boolean;
+	};
 
 	fashionConfidence: number;
 	gamingFrequency: number;

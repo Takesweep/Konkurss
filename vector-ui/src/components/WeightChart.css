@@ -69,8 +69,22 @@
 .legend {
 	margin-top: 1.5rem;
 	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
+.legend-section {
+	display: flex;
 	flex-wrap: wrap;
 	gap: 1rem;
+}
+
+.legend-title {
+	font-weight: 600;
+	color: var(--text-primary);
+	margin-bottom: 0.5rem;
+	font-size: 0.9rem;
+	width: 100%;
 }
 
 .legend-item {
@@ -94,6 +108,21 @@
 	width: 1.25rem;
 	height: 0.1875rem;
 	border-radius: 0.125em;
+}
+
+.legend-point-initial {
+	width: 0.75rem;
+	height: 0.75rem;
+	background: #4ECDC4;
+	border: 2px solid #ffffff;
+	position: relative;
+}
+
+.legend-point-regular {
+	width: 0.75rem;
+	height: 0.75rem;
+	background: #FF6B6B;
+	border-radius: 50%;
 }
 
 @media (max-width: 48em) {
